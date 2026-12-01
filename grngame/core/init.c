@@ -201,15 +201,16 @@ static InitResult InitializeManagers(void)
 
     return INIT_OK;
 }
-static void InitializeAssets(void)
+static bool InitializeAssets(void)
 {
     char *asset_path = PathFromExecutableDirectory(ASSET_FOLDER);
 #ifndef GRNGAME_EMBED_ASSETS
-    AssetManagerLoadFolder(asset_path);
+    bool ok = AssetManagerLoadFolder(asset_path);
 #else
-    AssetManagerLoadFolderFromMemory(asset_path);
+    bool ok = AssetManagerLoadFolderFromMemory(asset_path);
 #endif
     free(asset_path);
+    return ok;
 }
 
 // only in dev mode
@@ -291,7 +292,10 @@ InitResult InitAll(void)
 
     LoadControllerMappings();
 
-    InitializeAssets();
+    if (!InitializeAssets())
+    {
+        return INIT_ASSETS_FAILED;
+    }
 
     InitializeScripts();
 

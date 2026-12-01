@@ -6,11 +6,11 @@
 
 #define PATH_SIZE 2048
 
-    typedef struct
+typedef struct
 {
     uint32 magic;
     uint32 version;
-    uint32 assets_files; // is 1+ audio because of atlas but use uint32 for alignement
+    uint32 assets_files;
     uint32 data_files;
     uint32 script_files;
 } ArchiveHeader;
@@ -27,6 +27,7 @@ typedef struct
 {
     vec2s size;
     vec2s positions;
+    uint16 atlas_number;
     const char *name;
 } ArchiveAssetData;
 

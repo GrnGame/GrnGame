@@ -11,11 +11,10 @@
 #include "grngame/utils/attributes.h"
 #include "grngame/utils/clear.h"
 #include "khash.h"
+#include "cglm/io.h"
 #include "grngame/utils/time.h"
 
 #include <stdlib.h>
-
-#define ATLAS_NODE_NAME "atlas"
 
 static Texture CreateDefaultTexture(void)
 {
@@ -50,45 +49,57 @@ COLD AssetManager AssetManagerCreate(void)
         .sound_map = kh_init(SoundMap),
         .texture_map = kh_init(TextureMap),
         .default_texture = CreateDefaultTexture(),
-        .atlas = {0},
     };
-
+    kv_init(manager.atlas);
+    kv_init(manager.sound_list);
     return manager;
 }
-
 #ifndef GRNGAME_EMBED_ASSETS
-static void LoadAssetCallback(const char *path, void *userdata)
+static void CollectSoundCallback(const char *path, void *userdata)
 {
-    int32 *asset_count = (int32 *)userdata;
+    (void)userdata;
+    if (!FileIsLoadableAudio(path))
+        return;
 
-    if (FileIsLoadableImage(path))
-    {
-        if (LoadTextureFile(path))
-            (*asset_count)++;
-    }
-    else if (FileIsLoadableAudio(path))
-    {
-        if (LoadSoundFile(path))
-            (*asset_count)++;
-    }
+    uint32 len = strlen(path) + 1;
+    kv_push(const char *, g_app.asset_manager.sound_list, memcpy(malloc(len), path, len));
+}
+
+static void LoadTextureCallback(const char *path, void *userdata)
+{
+    if (FileIsLoadableImage(path) && LoadTextureFile(path))
+        (*(uint32 *)userdata)++;
 }
 #endif
 
-void AssetManagerLoadFolder(const char *folder)
+bool AssetManagerLoadFolder(const char *folder)
 {
 #ifndef GRNGAME_EMBED_ASSETS
     // need it for palette on assets
     InitLinearLut();
-    int32 asset_count = 0;
-    DirWalk(folder, LoadAssetCallback, &asset_count);
 
-    if (asset_count == 0)
-    {
+    DirWalk(folder, CollectSoundCallback, NULL);
+    uint32 sound_count = (uint32)kv_size(g_app.asset_manager.sound_list);
+    if (!LoadSoundFilesParallel())
+        return false;
+
+    uint32 texture_count = 0;
+    DirWalk(folder, LoadTextureCallback, &texture_count);
+
+    LoadSoundFilesWait();
+
+    // free every char * because was malloc during callback
+    for (uint32 i = 0; i < sound_count; ++i)
+        free((void *)kv_A(g_app.asset_manager.sound_list, i));
+
+    kv_size(g_app.asset_manager.sound_list) = 0;
+
+    if (sound_count + texture_count == 0)
         LOG_WARNING("No assets files in asset folder '%s'", folder);
-        return;
-    }
+    return true;
 #else
     (void)folder;
+    return true;
 #endif
 }
 
@@ -97,38 +108,32 @@ void AssetManagerLoadFolder(const char *folder)
 // can be long maybe need to profile it
 static bool LoadEmbeddedAtlas(void)
 {
-    const CookerFile *atlas_file = CookerFileGet(ATLAS_NODE_NAME);
-    if (!atlas_file)
+    char name[32] = "atlas0";
+    uint32 count = 0;
+
+    for (const CookerFile *file = CookerFileGet(name); file; file = CookerFileGet(name))
     {
-        LOG_WARNING("No atlas node found in %s", ASSETS_PAK);
-        return true;
+        SDL_Texture *tex =
+            IMG_LoadTexture_IO(g_app.renderer.renderer, SDL_IOFromConstMem(file->data, file->size), true);
+        if (!tex)
+        {
+            LOG_ERROR("Failed to load %s texture: %s", name, SDL_GetError());
+            return false;
+        }
+
+        SetPixelArtFilter(tex);
+        Texture t = {.texture = tex, .w = tex->w, .h = tex->h};
+        kv_push(Texture, g_app.asset_manager.atlas, t);
+
+        snprintf(name, sizeof(name), "atlas%u", ++count);
     }
 
-    SDL_IOStream *io = SDL_IOFromConstMem(atlas_file->data, atlas_file->size);
-    if (!io)
+    if (count == 0)
     {
-        LOG_ERROR("Failed to create IO stream for atlas: %s", SDL_GetError());
+        LOG_WARNING("No atlas found in %s", ASSETS_PAK);
         return false;
     }
-    SDL_Surface *surf = IMG_Load_IO(io, true);
-    if (!surf)
-    {
-        LOG_ERROR("Failed to decode atlas surface: %s", SDL_GetError());
-        return false;
-    }
-
-    SDL_Texture *tex = SDL_CreateTextureFromSurface(g_app.renderer.renderer, surf);
-    if (!tex)
-    {
-        LOG_ERROR("Failed to create atlas SDL_Texture: %s", SDL_GetError());
-        SDL_DestroySurface(surf);
-        return false;
-    }
-    SetPixelArtFilter(tex);
-    g_app.asset_manager.atlas.texture = tex;
-    g_app.asset_manager.atlas.w = (uint16)surf->w;
-    g_app.asset_manager.atlas.h = (uint16)surf->h;
-    SDL_DestroySurface(surf);
+    LOG_DEBUG("%u atlas have been reads", count);
     return true;
 }
 
@@ -137,7 +142,7 @@ static bool LoadEmbeddedAtlasEntries(void)
     uint32 count = 0;
     ArchiveAssetData *assets_data = ReadArchiveAssetsData(ASSETS_PAK, &count);
     if (!assets_data || count == 0)
-        return true;
+        return false;
 
     khash_t(TextureMap) *map = g_app.asset_manager.texture_map;
 
@@ -146,19 +151,18 @@ static bool LoadEmbeddedAtlasEntries(void)
         TextureMemory entry = {
             .positions = assets_data[i].positions,
             .size = assets_data[i].size,
+            .atlas_pos = assets_data[i].atlas_number,
         };
 
         // same key as the dev path: the file stem
         char *key = FileStem(assets_data[i].name);
-        if (UNLIKELY(key == NULL))
-            continue;
 
         int32 ret = 0;
         khiter_t k = kh_put(TextureMap, map, key, &ret);
         if (UNLIKELY(ret == 0))
         {
+            LOG_WARNING("Duplicate atlas entry: %s,overwriting", key);
             // the map keeps its existing key, the new one is not needed
-            LOG_WARNING("Duplicate atlas entry: %s", key);
             free(key);
         }
 
@@ -170,22 +174,13 @@ static bool LoadEmbeddedAtlasEntries(void)
 }
 #endif
 
-void AssetManagerLoadFolderFromMemory(const char *folder)
+bool AssetManagerLoadFolderFromMemory(const char *folder)
 {
+
     (void)folder;
 #ifdef GRNGAME_EMBED_ASSETS
-    PROFILE_FUNCTION("LoadFolderFromMemory");
-
-    if (!LoadEmbeddedAtlas())
-        return;
-
-    if (!LoadEmbeddedAtlasEntries())
-        return;
-
+    // first add sounds to an array and load it parrallel
     khash_t(CookerFileHash) *files = g_app.cooker_file_manager.hash;
-    if (!files)
-        return;
-
     for (khiter_t k = kh_begin(files); k != kh_end(files); ++k)
     {
         if (!kh_exist(files, k))
@@ -193,8 +188,18 @@ void AssetManagerLoadFolderFromMemory(const char *folder)
 
         const CookerFile *file = kh_value(files, k);
         if (file && file->kind == ARCHIVE_KIND_AUDIO)
-            LoadSoundFile(file->name);
+            kv_push(const char *, g_app.asset_manager.sound_list, file->name);
     }
+
+    LoadSoundFilesParallel();
+
+    if (!LoadEmbeddedAtlas())
+        return false;
+
+    if (!LoadEmbeddedAtlasEntries())
+        return false;
+    LoadSoundFilesWait();
+    return true;
 #endif
 }
 
@@ -203,11 +208,18 @@ void AssetManagerDestroy(AssetManager *manager)
     UnloadAllTextureFiles();
     UnloadAllSoundFiles();
 
-    if (manager->atlas.texture)
+    for (uint16 i = 0; i < kv_size(manager->atlas); i++)
     {
-        SDL_DestroyTexture(manager->atlas.texture);
-        manager->atlas.texture = NULL;
+        Texture *ptr_tex = &kv_A(manager->atlas, i);
+        if (ptr_tex)
+        {
+            SDL_DestroyTexture(ptr_tex->texture);
+        }
     }
+
+    kv_destroy(manager->atlas);
+    // dont destroy string
+    kv_destroy(g_app.asset_manager.sound_list);
 
     if (manager->default_texture.texture)
     {

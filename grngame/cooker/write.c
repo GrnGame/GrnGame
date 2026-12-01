@@ -29,7 +29,7 @@ static bool WriteArchiveAssetData(SDL_IOStream *io, const ArchiveAssetData *asse
     strncpy(name, asset->name, PATH_SIZE - 1);
 
     return IOWrite(io, &asset->size, sizeof(vec2s)) && IOWrite(io, &asset->positions, sizeof(vec2s)) &&
-           IOWrite(io, name, PATH_SIZE);
+           IOWrite(io, name, PATH_SIZE) && IOWrite(io, &asset->atlas_number, sizeof(uint16));
 }
 
 bool WriteArchive(const char *destination, const ArchiveHeader *header, ArchiveNode **nodes, uint32 size_nodes,

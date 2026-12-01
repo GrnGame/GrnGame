@@ -13,4 +13,4 @@ typedef enum ArchiveKind
     ARCHIVE_KIND_COUNT
 } ArchiveKind;
 
-bool Cooker(AppInfo *app_info, int32 num_dirs, const char **dirs, const char *output_path);
+bool Cooker(AppInfo *app_info, uint32 num_dirs, const char **dirs, const char *output_path);

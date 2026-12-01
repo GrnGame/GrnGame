@@ -47,21 +47,37 @@ static bool LoadSoundStream(const char *file, MIX_Audio **stream)
     return true;
 }
 
-static bool RegisterSound(char *key, MIX_Audio *stream)
+static Mutex *g_sound_map_mutex;
+
+static void RegisterSound(char *key, MIX_Audio *stream)
 {
     khash_t(SoundMap) *map = g_app.asset_manager.sound_map;
-
     int32 ret;
-    khiter_t k = kh_put(SoundMap, map, key, &ret);
 
+    khiter_t k = kh_put(SoundMap, map, key, &ret);
     if (UNLIKELY(ret == 0))
     {
         free((char *)kh_key(map, k));
         kh_key(map, k) = key;
         MIX_DestroyAudio(kh_value(map, k));
     }
-
     kh_value(map, k) = stream;
+}
+
+static bool LoadSoundFileParallel(const char *file)
+{
+    char *key = FileStem(file);
+    MIX_Audio *stream = NULL;
+
+    if (UNLIKELY(!LoadSoundStream(file, &stream)))
+    {
+        free(key);
+        return false;
+    }
+
+    LOCK_MUTEX(g_sound_map_mutex);
+    RegisterSound(key, stream);
+    UNLOCK_MUTEX(g_sound_map_mutex);
     return true;
 }
 
@@ -76,14 +92,41 @@ bool LoadSoundFile(const char *file)
         return false;
     }
 
-    if (UNLIKELY(!RegisterSound(key, stream)))
+    LOCK_MUTEX(g_sound_map_mutex);
+    RegisterSound(key, stream);
+    UNLOCK_MUTEX(g_sound_map_mutex);
+    return true;
+}
+
+static void LoadSoundJob(void *data)
+{
+    LoadSoundFileParallel((const char *)data);
+}
+
+bool LoadSoundFilesParallel(void)
+{
+    g_sound_map_mutex = MutexCreate();
+#ifndef NO_THREADS_WASM
+    if (UNLIKELY(g_sound_map_mutex == NULL))
     {
-        MIX_DestroyAudio(stream);
-        free(key);
+        LOG_ERROR("failed to load sound because mutex failed");
         return false;
     }
+#endif
 
+    uint32 count = (uint32)kv_size(g_app.asset_manager.sound_list);
+    for (uint32 i = 0; i < count; ++i)
+        ThreadManagerPush(LoadSoundJob, (void *)kv_A(g_app.asset_manager.sound_list, i));
+
+    g_sound_map_mutex = NULL;
     return true;
+}
+
+void LoadSoundFilesWait(void)
+{
+    ThreadManagerWait();
+    MutexDestroy(g_sound_map_mutex);
+    g_sound_map_mutex = NULL;
 }
 
 bool UnloadSoundFile(const char *file)
@@ -125,6 +168,38 @@ bool UnloadAllSoundFiles(void)
 }
 
 #ifndef GRNGAME_EMBED_ASSETS
+#define LUT565_SIZE (32 * 64 * 32)
+
+static int32 lut_table[LUT565_SIZE]; // 0 = not computed, otherwise best_idx + 2
+
+static inline uint32 Rgb565Index(uint8 r, uint8 g, uint8 b)
+{
+    return ((uint32)(r >> 3) << 11) | ((uint32)(g >> 2) << 5) | (uint32)(b >> 3);
+}
+
+static int32 LutLookup(PaletteManager *manager, uint32 index)
+{
+    int32 cached = lut_table[index];
+    if (cached != 0)
+        return cached - 2;
+
+    uint32 r5 = (index >> 11) & 0x1F;
+    uint32 g6 = (index >> 5) & 0x3F;
+    uint32 b5 = index & 0x1F;
+
+    SDL_Color src = {
+        .r = (uint8)((r5 << 3) | (r5 >> 2)),
+        .g = (uint8)((g6 << 2) | (g6 >> 4)),
+        .b = (uint8)((b5 << 3) | (b5 >> 2)),
+        .a = 255,
+    };
+
+    ColorLAB lab = RgbToLab(&src);
+    int32 best_idx = FindBestPaletteColorCIEDE2000(manager, &lab);
+    lut_table[index] = best_idx + 2;
+    return best_idx;
+}
+
 static void ApplyPaletteToSurface(SDL_Surface *surface, PaletteManager *manager)
 {
     if (SDL_MUSTLOCK(surface) && !SDL_LockSurface(surface))
@@ -139,9 +214,7 @@ static void ApplyPaletteToSurface(SDL_Surface *surface, PaletteManager *manager)
             if (px[3] == 0)
                 continue;
 
-            SDL_Color src = {.r = px[0], .g = px[1], .b = px[2], .a = px[3]};
-            ColorLAB lab = RgbToLab(&src);
-            int32 best_idx = FindBestPaletteColorCIEDE2000(manager, &lab);
+            int32 best_idx = LutLookup(manager, Rgb565Index(px[0], px[1], px[2]));
             if (best_idx >= 0)
             {
                 SDL_Color dst = manager->palette_elements.a[best_idx];
@@ -194,10 +267,12 @@ bool LoadTextureFile(const char *file)
     khiter_t k = kh_put(TextureMap, map, key, &ret);
     if (UNLIKELY(ret == 0))
     {
-        free((char *)kh_key(map, k));
-        kh_key(map, k) = key;
+        LOG_WARNING("Duplicate atlas entry: %s,overwriting", key);
+        free(key);
         SDL_DestroyTexture(kh_value(map, k).texture);
     }
+
+    kh_value(map, k) = (Texture){.texture = sdl_tex, .w = w, .h = h};
 
     kh_value(map, k) = (Texture){.texture = sdl_tex, .w = w, .h = h};
     return true;

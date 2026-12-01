@@ -10,6 +10,7 @@ typedef enum
     INIT_SOUND_FAILED,
     INIT_CONFIG_FAILED,
     INIT_DATA_FAILED,
+    INIT_ASSETS_FAILED,
 } InitResult;
 
 InitResult InitAll();

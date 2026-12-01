@@ -8,7 +8,7 @@
 #include <string.h>
 
 #define NODE_MIN_SIZE ((uint32)(sizeof(ArchiveKind) + sizeof(uint32) + PATH_SIZE))
-#define ASSET_DATA_SIZE ((uint32)(sizeof(vec2s) + sizeof(vec2s) + PATH_SIZE))
+#define ASSET_DATA_SIZE ((uint32)(sizeof(vec2s) + sizeof(vec2s) + PATH_SIZE + sizeof(uint16)))
 
 static bool ReadHeaderIO(SDL_IOStream *io, ArchiveHeader *h)
 {
@@ -104,7 +104,7 @@ static bool ReadArchiveAssetData(SDL_IOStream *io, ArchiveAssetData *asset)
     CLEAR(name, 0);
 
     if (!IORead(io, &asset->size, sizeof(vec2s)) || !IORead(io, &asset->positions, sizeof(vec2s)) ||
-        !IORead(io, name, PATH_SIZE))
+        !IORead(io, name, PATH_SIZE) || !IORead(io, &asset->atlas_number, sizeof(uint16)))
     {
         return false;
     }

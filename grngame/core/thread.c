@@ -189,3 +189,24 @@ void ThreadManagerWait(void)
     UNLOCK_MUTEX(manager->mutex);
 #endif
 }
+
+Mutex *MutexCreate(void)
+{
+#ifdef NO_THREADS_WASM
+    (void)m;
+#else
+    Mutex *m = SDL_CreateMutex();
+    if (UNLIKELY(m == NULL))
+        LOG_ERROR("Failed to create mutex: %s", SDL_GetError());
+    return m;
+#endif
+}
+
+void MutexDestroy(Mutex *m)
+{
+#ifdef NO_THREADS_WASM
+    (void)m;
+#else
+    SDL_DestroyMutex(m);
+#endif
+}

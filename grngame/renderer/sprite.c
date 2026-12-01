@@ -31,7 +31,7 @@ bool SpriteDraw(Sprite s, uint16 frame, float32 x, float32 y, uint8 c, int16 r, 
     tex_w = (int16)s.tex.w;
     tex_h = (int16)s.tex.h;
 #else
-    sdl_tex = g_app.asset_manager.atlas.texture;
+    sdl_tex = kv_A(g_app.asset_manager.atlas, s.tex.atlas_pos).texture;
     tex_w = (int16)s.tex.size.x;
     tex_h = (int16)s.tex.size.y;
     base_x = s.tex.positions.x;

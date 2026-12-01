@@ -40,6 +40,10 @@ typedef struct
 #define UNLOCK_MUTEX(obj) SDL_UnlockMutex(obj)
 #endif
 
+typedef SDL_Mutex Mutex;
+Mutex *MutexCreate(void);
+void MutexDestroy(Mutex *m);
+
 void ThreadManagerCreate(void);
 void ThreadManagerDestroy(ThreadManager *manager);
 

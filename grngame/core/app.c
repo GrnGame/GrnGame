@@ -71,6 +71,11 @@ static COLD void EnsureInitSucceeded(const InitResult res)
         MessageBoxWindow("Failed to open data.");
         exit(4);
     }
+    if (UNLIKELY(res == INIT_ASSETS_FAILED))
+    {
+        MessageBoxWindow("Failed to read assets.");
+        exit(4);
+    }
 }
 
 COLD void ShutdownScripts(void)
