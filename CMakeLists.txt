@@ -131,7 +131,7 @@ file(GLOB_RECURSE GRNGAME_SOURCES CONFIGURE_DEPENDS
 )
 
 # wasm doesn't like a double main declaration (segfault)
-list(REMOVE_ITEM GRNGAME_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/grngame/cooker/embedded_file_generator_main.c")
+list(REMOVE_ITEM GRNGAME_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/grngame/cooker/main.c")
 add_library(grngame STATIC ${GRNGAME_SOURCES})
 target_include_directories(grngame PUBLIC ${CMAKE_SOURCE_DIR})
 target_compile_definitions(grngame PRIVATE WITH_SDL3_STATIC)
