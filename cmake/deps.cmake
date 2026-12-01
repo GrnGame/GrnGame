@@ -97,15 +97,6 @@ if (sqlite3_ADDED AND NOT TARGET sqlite3)
     target_include_directories(sqlite3 PUBLIC "${sqlite3_SOURCE_DIR}")
 endif ()
 
-CPMAddPackage(
-        NAME cjson
-        URL https://github.com/DaveGamble/cJSON/archive/6d9f2443ab071f86e5d9b43025a40929ec41c46c.tar.gz
-        DOWNLOAD_ONLY YES
-)
-if (cjson_ADDED AND NOT TARGET cjson)
-    add_library(cjson STATIC "${cjson_SOURCE_DIR}/cJSON.c")
-    target_include_directories(cjson PUBLIC "${cjson_SOURCE_DIR}")
-endif ()
 
 CPMAddPackage(
         NAME yyjson

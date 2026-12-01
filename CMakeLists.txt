@@ -148,7 +148,6 @@ target_link_libraries(grngame PUBLIC
         freetype
         sqlite3
         hwy
-        cjson
         yyjson
         libDaScript
         pocketpy

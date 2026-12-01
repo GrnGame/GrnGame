@@ -1,4 +1,4 @@
-import "std/wren/all" for Save,Event,Keyboard
+import "std/wren/all" for Save,Event,Keyboard,Exit
 
 class Main {
     static on_start() {
