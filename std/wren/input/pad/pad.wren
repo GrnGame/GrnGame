@@ -1,0 +1,15 @@
+class Pad {
+    foreign static pressed(input, index)
+    foreign static just_pressed(input, index)
+    foreign static just_released(input,index)
+    foreign static pad_rumble(index, left_rumble, right_rumble, time)
+    foreign static first_pressed_index_for_button(input)
+    foreign static stick_lx(index)
+    foreign static stick_ly(index)
+    foreign static stick_rx(index)
+    foreign static stick_ry(index)
+    foreign static trigger_l(index)
+    foreign static trigger_r(index)
+    foreign static sticks_triggers(index)
+    foreign static connected_count()
+}
