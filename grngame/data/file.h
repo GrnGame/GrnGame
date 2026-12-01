@@ -20,7 +20,7 @@ bool FileAppend(const char *path, const void *data, uint32 size);
 bool FileCopy(const char *src, const char *dst);
 bool FileMove(const char *src, const char *dst);
 
-bool CreateDirectory(const char *path);
+bool CreateDirectory_(const char *path);
 
 // make sure a directory is create very usefull for internal storage
 bool EnsureParentDirectory(const char *file_path);

@@ -68,7 +68,10 @@ typedef struct
     ThreadManager thread_manager;
     kvec_t(HotreloadQueueElement) queue;
     AppInfo info;
+#ifndef GRNGAME_WASM
     SaveManager save_manager;
+#endif
+
     WrenManager *wren_manager;
     bool request_stop;
 

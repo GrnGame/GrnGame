@@ -221,6 +221,19 @@ if (APPLE AND TARGET libDaScript_runtime)
 
 endif ()
 
+# ios error change file 
+set(_das_fio "${daScript_SOURCE_DIR}/src/builtin/module_builtin_fio.cpp")
+if (EXISTS "${_das_fio}")
+    file(READ "${_das_fio}" _das_fio_txt)
+    if (NOT _das_fio_txt MATCHES "GRNGAME_IOS_NO_SYSTEM")
+        string(REPLACE
+                "return system(cmd);"
+                "/* GRNGAME_IOS_NO_SYSTEM */\n#if defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__)\n        (void)cmd; return -1;\n#else\n        return system(cmd);\n#endif"
+                _das_fio_txt "${_das_fio_txt}")
+        file(WRITE "${_das_fio}" "${_das_fio_txt}")
+    endif ()
+endif ()
+
 
 CPMAddPackage(
         NAME pocketpy

@@ -179,7 +179,7 @@ bool FileMove(const char *src, const char *dst)
     return FileCopy(src, dst) && PathRemove(src);
 }
 
-bool CreateDirectory(const char *path)
+bool CreateDirectory_(const char *path)
 {
     if (!SDL_CreateDirectory(path))
     {
@@ -200,7 +200,7 @@ bool EnsureParentDirectory(const char *file_path)
     if (sep && sep != dir)
     {
         *sep = '\0';
-        if (!CreateDirectory(dir))
+        if (!CreateDirectory_(dir))
         {
             return false;
         }
