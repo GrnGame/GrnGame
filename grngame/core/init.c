@@ -77,12 +77,11 @@ static InitResult InitializeSDL(void)
 
 static InitResult SetSDLMetadata(void)
 {
-    if (!SetAppMetadata(&g_app.info, g_app.info.name, g_app.info.version, g_app.info.name))
+    if (!SetAppMetadata(g_app.info.name, g_app.info.version, g_app.info.name))
         return INIT_SDL_FAILED;
 
     return INIT_OK;
 }
-
 static InitResult LoadAppConfig()
 {
     AppInfo *info = ParseConfig(NULL, 0);
@@ -179,14 +178,14 @@ static InitResult InitializeWindow(void)
     g_app.info.offset_y = 0;
     g_app.info.window_occlusion_culled = false;
 
-    g_app.window = WindowCreate(&g_app.info);
+    g_app.window = WindowCreate();
     if (UNLIKELY(!g_app.window))
         return INIT_SDL_FAILED;
 
     if (UNLIKELY(!RendererTryCreate(g_app.window, &g_app.renderer)))
         return INIT_SDL_FAILED;
 
-    WindowApplyConfig(&g_app.info);
+    WindowApplyConfig();
 
     return INIT_OK;
 }

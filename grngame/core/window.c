@@ -9,6 +9,27 @@
 #include "grngame/utils/attributes.h"
 #include <math.h>
 
+static void SetPosition(SDL_Window *window, int32 x, int32 y)
+{
+#ifdef GRNGAME_DESKTOP
+    if (UNLIKELY(!SDL_SetWindowPosition(window, x, y)))
+        LOG_ERROR("Failed to set window position: %s", SDL_GetError());
+#endif
+}
+
+SDL_Window *WindowCreate(void)
+{
+    const AppInfo *info = &g_app.info;
+    SDL_WindowFlags flags = SDL_WINDOW_HIDDEN;
+    if (info->window_fullscreen)
+        flags |= SDL_WINDOW_FULLSCREEN;
+    if (info->window_resizable)
+        flags |= SDL_WINDOW_RESIZABLE;
+    SDL_Window *window = SDL_CreateWindow(info->name, (int32)info->window_width, (int32)info->window_height, flags);
+    if (!window)
+        LOG_ERROR("Failed to create window: %s", SDL_GetError());
+    return window;
+}
 static void SetFullscreen(SDL_Window *window, bool fullscreen)
 {
     if (UNLIKELY(!SDL_SetWindowFullscreen(window, fullscreen)))
@@ -39,29 +60,7 @@ static void SetSize(SDL_Window *window, float32 width, float32 height)
         LOG_ERROR("Failed to set window size: %s", SDL_GetError());
 }
 
-static void SetPosition(SDL_Window *window, int32 x, int32 y)
-{
-#ifdef GRNGAME_DESKTOP
-    if (UNLIKELY(!SDL_SetWindowPosition(window, x, y)))
-        LOG_ERROR("Failed to set window position: %s", SDL_GetError());
-#endif
-}
-
-SDL_Window *WindowCreate(const AppInfo *app_info)
-{
-    SDL_WindowFlags flags = SDL_WINDOW_HIDDEN;
-    if (app_info->window_fullscreen)
-        flags |= SDL_WINDOW_FULLSCREEN;
-    if (app_info->window_resizable)
-        flags |= SDL_WINDOW_RESIZABLE;
-    SDL_Window *window =
-        SDL_CreateWindow(app_info->name, (int32)app_info->window_width, (int32)app_info->window_height, flags);
-    if (!window)
-        LOG_ERROR("Failed to create window: %s", SDL_GetError());
-    return window;
-}
-
-bool SetAppMetadata(AppInfo *app_info, const char *appname, const char *appversion, const char *appidentifier)
+bool SetAppMetadata(const char *appname, const char *appversion, const char *appidentifier)
 {
     if (g_app.window)
         SDL_SetWindowTitle(g_app.window, appname);
@@ -70,103 +69,96 @@ bool SetAppMetadata(AppInfo *app_info, const char *appname, const char *appversi
         LOG_ERROR("Impossible to set AppMetaData : %s", SDL_GetError());
         return false;
     }
-
-    app_info->name = (char *)appname;
-    app_info->version = (char *)appversion;
-
+    g_app.info.name = (char *)appname;
+    g_app.info.version = (char *)appversion;
     return true;
 }
 
-void WindowInfoSetName(AppInfo *app_info, const char *name)
+// setter
+
+void WindowInfoSetName(const char *name)
 {
-    app_info->name = (char *)name;
+    g_app.info.name = (char *)name;
+}
+void WindowInfoSetVersion(const char *version)
+{
+    g_app.info.version = (char *)version;
 }
 
-void WindowInfoSetVersion(AppInfo *app_info, const char *version)
+void WindowInfoSetSize(vec2s size)
 {
-    app_info->version = (char *)version;
+    g_app.info.window_width = size.x;
+    g_app.info.window_height = size.y;
 }
 
-void WindowInfoSetSize(AppInfo *app_info, float32 width, float32 height)
+void WindowInfoSetPosition(vec2s position)
 {
-    app_info->window_width = width;
-    app_info->window_height = height;
+    g_app.info.window_position = position;
+    g_app.info.window_centered = false;
 }
 
-void WindowInfoSetUniverseSize(AppInfo *app_info, uint16 width, uint16 height)
+void WindowInfoSetUniverseSize(vec2s size)
 {
-    app_info->window_universe_width = width;
-    app_info->window_universe_height = height;
+    g_app.info.window_universe_width = (uint16)size.x;
+    g_app.info.window_universe_height = (uint16)size.y;
 }
 
-void WindowInfoSetFullscreen(AppInfo *app_info, bool fullscreen)
+void WindowInfoSetFullscreen(bool fullscreen)
 {
-    app_info->window_fullscreen = fullscreen;
+    g_app.info.window_fullscreen = fullscreen;
+}
+void WindowInfoSetMaximised(bool maximised)
+{
+    g_app.info.window_maximised = maximised;
+}
+void WindowInfoSetResizable(bool resizable)
+{
+    g_app.info.window_resizable = resizable;
+}
+void WindowInfoSetBordered(bool bordered)
+{
+    g_app.info.bordered = bordered;
+}
+void WindowInfoSetForceUniverseScale(bool force)
+{
+    g_app.info.force_universe_scale = force;
 }
 
-void WindowInfoSetMaximised(AppInfo *app_info, bool maximised)
-{
-    app_info->window_maximised = maximised;
-}
-
-void WindowInfoSetResizable(AppInfo *app_info, bool resizable)
-{
-    app_info->window_resizable = resizable;
-}
-
-void WindowInfoSetBordered(AppInfo *app_info, bool bordered)
-{
-    app_info->bordered = bordered;
-}
-
-void WindowInfoSetForceUniverseScale(AppInfo *app_info, bool force)
-{
-    app_info->force_universe_scale = force;
-}
+// ---------- Getters ----------
 
 bool WindowConfigureScale(uint8 scalex, uint8 scaley)
 {
     return SDL_SetRenderScale(g_app.renderer.renderer, (float32)scalex, (float32)scaley);
 }
 
-uint8 WindowGetScale()
+uint8 WindowGetScale(void)
 {
     float32 c;
     SDL_GetRenderScale(g_app.renderer.renderer, &c, &c);
     return (uint8)c;
 }
 
-float32 WindowGetWidth()
+vec2s WindowGetSize(void)
 {
-    return g_app.info.window_width;
+    return (vec2s){{g_app.info.window_width, g_app.info.window_height}};
 }
 
-float32 WindowGetHeight()
+vec2s WindowGetPosition(void)
 {
-    return g_app.info.window_height;
+    return g_app.info.window_position;
 }
 
-int32 WindowGetUniverseWidth()
+vec2s WindowGetUniverseSize(void)
 {
-    return (int32)g_app.info.window_universe_width;
+    return (vec2s){{(float32)g_app.info.window_universe_width, (float32)g_app.info.window_universe_height}};
 }
 
-int32 WindowGetUniverseHeight()
+vec2s WindowGetOffset(void)
 {
-    return (int32)g_app.info.window_universe_height;
+    return (vec2s){{g_app.info.offset_x, g_app.info.offset_y}};
 }
 
-float32 WindowGetOffsetX()
-{
-    return g_app.info.offset_x;
-}
-
-float32 WindowGetOffsetY()
-{
-    return g_app.info.offset_y;
-}
-
-bool WindowGetChange()
+bool WindowGetChange(void)
 {
     return g_app.info.window_change;
 }
@@ -179,36 +171,38 @@ ivec2s WindowDimensions(SDL_Window *window)
     return result;
 }
 
-void ApplyResizing(AppInfo *app_info, float32 width, float32 height)
+// ---------- Resize / stripes ----------
+
+void ApplyResizing(float32 width, float32 height)
 {
-    int8 coeff_w = (int8)(width / (float32)app_info->window_universe_width);
-    int8 coeff_h = (int8)(height / (float32)app_info->window_universe_height);
+    AppInfo *info = &g_app.info;
+
+    int8 coeff_w = (int8)(width / (float32)info->window_universe_width);
+    int8 coeff_h = (int8)(height / (float32)info->window_universe_height);
     int8 coeff = (coeff_w < coeff_h) ? coeff_w : coeff_h;
     if (coeff < 1)
         coeff = 1;
 
-    float32 real_w = (float32)app_info->window_universe_width * (float32)coeff;
-    float32 real_h = (float32)app_info->window_universe_height * (float32)coeff;
+    float32 real_w = (float32)info->window_universe_width * (float32)coeff;
+    float32 real_h = (float32)info->window_universe_height * (float32)coeff;
 
     float32 offset_x = PIXEL_ALIGN((width - real_w) / 2.0f / (float32)coeff);
     float32 offset_y = PIXEL_ALIGN((height - real_h) / 2.0f / (float32)coeff);
-
     if (offset_x < 0.0f)
         offset_x = 0.0f;
     if (offset_y < 0.0f)
         offset_y = 0.0f;
 
-    app_info->window_width = real_w;
-    app_info->window_height = real_h;
-    app_info->offset_x = offset_x;
-    app_info->offset_y = offset_y;
+    info->window_width = real_w;
+    info->window_height = real_h;
+    info->offset_x = offset_x;
+    info->offset_y = offset_y;
+    info->window_change = true;
 
     WindowConfigureScale(coeff, coeff);
-
-    g_app.info.window_change = true;
 }
 
-void ApplyBlackStripes()
+void ApplyBlackStripes(void)
 {
     if (!g_app.info.force_universe_scale)
         return;
@@ -230,47 +224,50 @@ void ApplyBlackStripes()
     RendererFillRects(rects, 4);
 }
 
-void WindowApplyConfig(AppInfo *app_info)
+void WindowApplyConfig(void)
 {
+    AppInfo *info = &g_app.info;
     SDL_Window *window = g_app.window;
-    SetAppMetadata(app_info, app_info->name, app_info->version, app_info->name);
-    SetBordered(window, app_info->bordered);
-    SetResizable(window, app_info->window_resizable);
 
-    if (app_info->window_fullscreen)
+    SetAppMetadata(info->name, info->version, info->name);
+    SetBordered(window, info->bordered);
+    SetResizable(window, info->window_resizable);
+
+    if (info->window_fullscreen)
     {
         SetFullscreen(window, true);
         ivec2s vec = WindowDimensions(window);
-        ApplyResizing(app_info, (float32)vec.x, (float32)vec.y);
-        app_info->window_maximised = false;
+        ApplyResizing((float32)vec.x, (float32)vec.y);
+        info->window_maximised = false;
     }
-    else if (app_info->window_maximised)
+    else if (info->window_maximised)
     {
         SetFullscreen(window, false);
         Maximize(window);
         ivec2s vec = WindowDimensions(window);
-        ApplyResizing(app_info, (float32)vec.x, (float32)vec.y);
+        ApplyResizing((float32)vec.x, (float32)vec.y);
     }
     else
     {
-        SDL_DisplayID display_id = SDL_GetDisplayForWindow(window);
-        if (display_id == 0)
-        {
-            LOG_ERROR("Impossible to get display information: %s", SDL_GetError());
-            return;
-        }
-        SDL_Rect bounds;
-        if (!SDL_GetDisplayUsableBounds(display_id, &bounds))
-        {
-            LOG_ERROR("Impossible to get usable display bounds: %s", SDL_GetError());
-            return;
-        }
         SetFullscreen(window, false);
-        SetSize(window, app_info->window_width, app_info->window_height);
-        SetPosition(window, bounds.x + (bounds.w - (int32)app_info->window_width) / 2,
-                    bounds.y + (bounds.h - (int32)app_info->window_height) / 2);
-        ApplyResizing(app_info, app_info->window_width, app_info->window_height);
+        SetSize(window, info->window_width, info->window_height);
+
+        if (info->window_centered)
+        {
+            SDL_DisplayID display_id = SDL_GetDisplayForWindow(window);
+            SDL_Rect bounds;
+            if (display_id == 0 || !SDL_GetDisplayUsableBounds(display_id, &bounds))
+            {
+                LOG_ERROR("Impossible to get display bounds: %s", SDL_GetError());
+                return;
+            }
+            info->window_position.x = (float32)(bounds.x + (bounds.w - (int32)info->window_width) / 2);
+            info->window_position.y = (float32)(bounds.y + (bounds.h - (int32)info->window_height) / 2);
+        }
+
+        SetPosition(window, (int32)info->window_position.x, (int32)info->window_position.y);
+        ApplyResizing(info->window_width, info->window_height);
     }
 
-    SetSoundViewSize(app_info->window_universe_width, app_info->window_universe_height);
+    SetSoundViewSize(info->window_universe_width, info->window_universe_height);
 }

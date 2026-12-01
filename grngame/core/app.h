@@ -43,6 +43,8 @@ typedef struct AppInfo
     bool window_fullscreen;
     bool window_maximised;
     bool window_change;
+    vec2s window_position;
+    bool window_centered;
     bool window_occlusion_culled;
     bool bordered;
     float32 offset_x;

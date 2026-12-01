@@ -154,14 +154,6 @@ static COLD void CleanupAppResources(void)
     ThreadManagerDestroy(&g_app.thread_manager);
     HotReloadDestroy();
     LogDestroy();
-
-    // todo : factorise code
-    if (g_app.info.name)
-        free(g_app.info.name);
-    if (g_app.info.version)
-        free(g_app.info.version);
-    if (g_app.info.company)
-        free(g_app.info.company);
     g_app = (App){0};
 }
 
@@ -248,7 +240,7 @@ void ReloadConfig(void)
     InitAppConfig();
     LogDestroy();
     LogInit(LOG_TO_CONSOLE);
-    WindowApplyConfig(&g_app.info);
+    WindowApplyConfig();
     LOG_INFO("successfully reload config");
 }
 

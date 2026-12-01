@@ -9,8 +9,13 @@
 #include "grngame/dev/logging.h"
 #include "grngame/utils/array.h"
 
+void RegisterVec2Module(void);
+void RegisterWindowModule(void);
+
 static void RegisterWrenModules(void)
 {
+    RegisterWindowModule();
+    RegisterVec2Module();
 }
 
 // "call()", "call(_)", "call(_,_)" ...

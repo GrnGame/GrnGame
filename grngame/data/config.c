@@ -143,7 +143,7 @@ AppInfo *ParseConfig(const unsigned char *memory, uint32 size)
 
     if (!ReadConfigBool(&json, "bordered", &info->bordered))
         goto invalid;
-
+    
     if (!ReadConfigBool(&json, "forceUniverseScale", &info->force_universe_scale))
         goto invalid;
 

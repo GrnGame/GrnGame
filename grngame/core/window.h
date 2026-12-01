@@ -7,38 +7,36 @@
 
 BEGIN_DECLARATIONS
 
-SDL_Window *WindowCreate(const AppInfo *app_info);
+SDL_Window *WindowCreate(void);
 
 // Setters
-void WindowInfoSetSize(AppInfo *app_info, float32 width, float32 height);
-void WindowInfoSetUniverseSize(AppInfo *app_info, uint16 width, uint16 height);
-void WindowInfoSetFullscreen(AppInfo *app_info, bool fullscreen);
-void WindowInfoSetMaximised(AppInfo *app_info, bool maximised);
-void WindowInfoSetResizable(AppInfo *app_info, bool resizable);
-void WindowInfoSetBordered(AppInfo *app_info, bool bordered);
-void WindowInfoSetForceUniverseScale(AppInfo *app_info, bool force);
-void WindowInfoSetName(AppInfo *app_info, const char *name);
-void WindowInfoSetVersion(AppInfo *app_info, const char *version);
+void WindowInfoSetSize(vec2s size);
+void WindowInfoSetPosition(vec2s position);
+void WindowInfoSetUniverseSize(vec2s size);
+void WindowInfoSetFullscreen(bool fullscreen);
+void WindowInfoSetMaximised(bool maximised);
+void WindowInfoSetResizable(bool resizable);
+void WindowInfoSetBordered(bool bordered);
+void WindowInfoSetForceUniverseScale(bool force);
+void WindowInfoSetName(const char *name);
+void WindowInfoSetVersion(const char *version);
 
 // update
-void WindowApplyConfig(AppInfo *app_info);
+void WindowApplyConfig(void);
 
 // Getters
-uint8 WindowGetScale();
-float32 WindowGetWidth(void);
-float32 WindowGetHeight(void);
-int32 WindowGetUniverseWidth();
-int32 WindowGetUniverseHeight();
-float32 WindowGetOffsetX();
-float32 WindowGetOffsetY();
-bool WindowGetChange();
+uint8 WindowGetScale(void);
+vec2s WindowGetSize(void);
+vec2s WindowGetPosition(void);
+vec2s WindowGetUniverseSize(void);
+vec2s WindowGetOffset(void);
+bool WindowGetChange(void);
 
 // private
-
 ivec2s WindowDimensions(SDL_Window *window);
 bool WindowConfigureScale(uint8 scalex, uint8 scaley);
-void ApplyResizing(AppInfo *app_info, float32 width, float32 height);
-void ApplyBlackStripes();
-bool SetAppMetadata(AppInfo *app_info, const char *appname, const char *appversion, const char *appidentifier);
+void ApplyResizing(float32 width, float32 height);
+void ApplyBlackStripes(void);
+bool SetAppMetadata(const char *appname, const char *appversion, const char *appidentifier);
 
 END_DECLARATIONS

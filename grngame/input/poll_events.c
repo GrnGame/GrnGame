@@ -103,12 +103,12 @@ HOT void PollEvents()
             break;
 
         case SDL_EVENT_WINDOW_RESIZED:
-            ApplyResizing(&g_app.info, (int16)event.window.data1, (int16)event.window.data2);
+            ApplyResizing((float32)event.window.data1, (float32)event.window.data2);
             break;
 
         case SDL_EVENT_WINDOW_MAXIMIZED: {
             ivec2s i = WindowDimensions(g_app.window);
-            ApplyResizing(&g_app.info, (int16)i.x, (int16)i.y);
+            ApplyResizing((float32)i.x, (float32)i.y);
             break;
         }
         case SDL_EVENT_WINDOW_MINIMIZED: {
