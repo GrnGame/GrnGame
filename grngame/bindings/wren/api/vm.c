@@ -15,6 +15,8 @@ void RegisterEventModule(void);
 void RegisterLogModule(void);
 void RegisterExitModule(void);
 void RegisterKeyboardModule(void);
+void RegisterControllerModule(void);
+void RegisterTimeModule(void);
 
 static void RegisterWrenModules(void)
 {
@@ -24,6 +26,8 @@ static void RegisterWrenModules(void)
     RegisterLogModule();
     RegisterExitModule();
     RegisterKeyboardModule();
+    RegisterControllerModule();
+    RegisterTimeModule();
 }
 
 // "call()", "call(_)", "call(_,_)" ...

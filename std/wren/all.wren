@@ -4,3 +4,6 @@ import "std/wren/core/exit" for Exit
 import "std/wren/dev/log" for Log
 import "std/wren/input/keyboard/keyboard" for Keyboard
 import "std/wren/input/keyboard/key_code" for KeyCode
+import "std/wren/input/pad/pad" for Pad
+import "std/wren/core/event" for Event
+import "std/wren/core/time" for Time

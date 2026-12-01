@@ -1,4 +1,4 @@
-import "std/wren/all" for Window, Vec2,Exit
+import "std/wren/all" for Event, Log,Exit
 
 class Main {
     static check_(name, ok) {
@@ -10,28 +10,20 @@ class Main {
         }
     }
 
-    static test_window_apply_() {
-        __orig_size = Window.size
-        __orig_universe = Window.universe_size
-        Window.size = Vec2.new(800, 450)
-        Window.universe_size = Vec2.new(320, 180)
-        Window.apply_config()
-
-        check_("universe_size applied (immediate)",
-            Window.universe_size.x == 320 && Window.universe_size.y == 180)
-        check_("size applied (immediate)",
-            Window.size.x == 800 && Window.size.y == 450)
+    static on_pad_connect_(index) {
+        __calls = __calls + 1
+        __last_index = index
+        check_("PadConnect index is Num", index is Num)
+        check_("PadConnect index >= 0", index >= 0)
     }
 
-    static test_window_verify_() {
-        check_("universe_size applied (after frames)",
-            Window.universe_size.x == 320 && Window.universe_size.y == 180)
-        check_("size applied (after frames)",
-            Window.size.x == 800 && Window.size.y == 450)
+    static test_register_() {
+        Event.callback(Event.PadConnect, Fn.new { |index| Main.on_pad_connect_(index) })
+        check_("callback registered without error", true)
+    }
 
-        Window.size = __orig_size
-        Window.universe_size = __orig_universe
-        Window.apply_config()
+    static test_verify_() {
+        check_("callback was called at least once", __calls > 0)
         __done = true
     }
 
@@ -39,16 +31,18 @@ class Main {
         __total = 0
         __passed = 0
         __frame = 0
-        __verify_frame = 10
+        __verify_frame = 300
         __done = false
+        __calls = 0
+        __last_index = null
 
-        test_window_apply_()
+        test_register_()
     }
 
     static on_update(dt) {
         if (__done) Exit.engine_stop()
         __frame = __frame + 1
-        if (__frame == __verify_frame) test_window_verify_()
+        if (__frame == __verify_frame) test_verify_()
     }
 
     static on_fixed_update(dt) {}
