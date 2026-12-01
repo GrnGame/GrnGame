@@ -16,7 +16,6 @@ bool SpriteDraw(Sprite s, uint16 frame, float32 x, float32 y, uint8 c, int16 r, 
         if (!find)
         {
             LOG_WARNING("Impossible to get texture: %s,default is set to 16x16", s.name);
-            return false;
         }
     }
 
@@ -31,7 +30,10 @@ bool SpriteDraw(Sprite s, uint16 frame, float32 x, float32 y, uint8 c, int16 r, 
     tex_w = (int16)s.tex.w;
     tex_h = (int16)s.tex.h;
 #else
-    sdl_tex = kv_A(g_app.asset_manager.atlas, s.tex.atlas_pos).texture;
+    if (find)
+        sdl_tex = kv_A(g_app.asset_manager.atlas, s.tex.atlas_pos).texture;
+    else
+        sdl_tex = g_app.asset_manager.default_texture.texture;
     tex_w = (int16)s.tex.size.x;
     tex_h = (int16)s.tex.size.y;
     base_x = s.tex.positions.x;

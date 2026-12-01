@@ -1,29 +1,36 @@
 #include "callback.h"
 #include "grngame/bindings/dascript/api/callback.h"
 #include "grngame/bindings/python/api/callback.h"
+#include "grngame/bindings/wren/api/callback.h"
 #include "grngame/core/app.h"
 
 bool CallBack(CallbackArg *args, uint16 name)
 {
-    if (g_app.info.scripting_langage == DAS_SCRIPT)
-        return DaScriptCallBack(args, name);
-    else if (g_app.info.scripting_langage == PY_SCRIPT)
-        return PyScriptCallBack(args, name);
-    else
+    switch (g_app.info.scripting_langage)
     {
+    case DAS_SCRIPT:
+        return DaScriptCallBack(args, name);
+    case PY_SCRIPT:
+        return PyScriptCallBack(args, name);
+    case WREN_SCRIPT:
+        return WrenScriptCallBack(args, name);
+    default:
         LOG_ERROR("Cannot execute callback in unknown scripting language");
         return false;
     }
 }
 
-bool CallOnStart()
+bool CallOnStart(void)
 {
-    if (g_app.info.scripting_langage == DAS_SCRIPT)
-        return DaScriptCallOnStart();
-    else if (g_app.info.scripting_langage == PY_SCRIPT)
-        return PyScriptCallOnStart();
-    else
+    switch (g_app.info.scripting_langage)
     {
+    case DAS_SCRIPT:
+        return DaScriptCallOnStart();
+    case PY_SCRIPT:
+        return PyScriptCallOnStart();
+    case WREN_SCRIPT:
+        return WrenScriptCallOnStart();
+    default:
         LOG_ERROR("Cannot call OnStart in unknown scripting language");
         return false;
     }
@@ -31,12 +38,15 @@ bool CallOnStart()
 
 bool CallOnUpdate(float32 delta)
 {
-    if (g_app.info.scripting_langage == DAS_SCRIPT)
-        return DaScriptCallOnUpdate(delta);
-    else if (g_app.info.scripting_langage == PY_SCRIPT)
-        return PyScriptCallOnUpdate(delta);
-    else
+    switch (g_app.info.scripting_langage)
     {
+    case DAS_SCRIPT:
+        return DaScriptCallOnUpdate(delta);
+    case PY_SCRIPT:
+        return PyScriptCallOnUpdate(delta);
+    case WREN_SCRIPT:
+        return WrenScriptCallOnUpdate(delta);
+    default:
         LOG_ERROR("Cannot call OnUpdate in unknown scripting language");
         return false;
     }
@@ -44,38 +54,47 @@ bool CallOnUpdate(float32 delta)
 
 bool CallOnFixedUpdate(float32 delta)
 {
-    if (g_app.info.scripting_langage == DAS_SCRIPT)
-        return DaScriptCallOnFixedUpdate(delta);
-    else if (g_app.info.scripting_langage == PY_SCRIPT)
-        return PyScriptCallOnFixedUpdate(delta);
-    else
+    switch (g_app.info.scripting_langage)
     {
+    case DAS_SCRIPT:
+        return DaScriptCallOnFixedUpdate(delta);
+    case PY_SCRIPT:
+        return PyScriptCallOnFixedUpdate(delta);
+    case WREN_SCRIPT:
+        return WrenScriptCallOnFixedUpdate(delta);
+    default:
         LOG_ERROR("Cannot call OnFixedUpdate in unknown scripting language");
         return false;
     }
 }
 
-bool CallOnRender()
+bool CallOnRender(void)
 {
-    if (g_app.info.scripting_langage == DAS_SCRIPT)
-        return DaScriptCallOnRender();
-    else if (g_app.info.scripting_langage == PY_SCRIPT)
-        return PyScriptCallOnRender();
-    else
+    switch (g_app.info.scripting_langage)
     {
+    case DAS_SCRIPT:
+        return DaScriptCallOnRender();
+    case PY_SCRIPT:
+        return PyScriptCallOnRender();
+    case WREN_SCRIPT:
+        return WrenScriptCallOnRender();
+    default:
         LOG_ERROR("Cannot call OnRender in unknown scripting language");
         return false;
     }
 }
 
-bool CallOnDestroy()
+bool CallOnDestroy(void)
 {
-    if (g_app.info.scripting_langage == DAS_SCRIPT)
-        return DaScriptCallOnDestroy();
-    else if (g_app.info.scripting_langage == PY_SCRIPT)
-        return PyScriptCallOnDestroy();
-    else
+    switch (g_app.info.scripting_langage)
     {
+    case DAS_SCRIPT:
+        return DaScriptCallOnDestroy();
+    case PY_SCRIPT:
+        return PyScriptCallOnDestroy();
+    case WREN_SCRIPT:
+        return WrenScriptCallOnDestroy();
+    default:
         LOG_ERROR("Cannot call OnDestroy in unknown scripting language");
         return false;
     }

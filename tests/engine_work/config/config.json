@@ -9,7 +9,7 @@
   "maximised": false,
   "bordered": true,
   "forceUniverseScale": false,
-  "enable_palette": true,
+  "enable_palette": false,
   "palette": [
     "#000000",
     "#232323",
@@ -28,8 +28,8 @@
     "#B5B5B5",
     "#E0E0E0"
   ],
-  "name": "My prout",
+  "name": "My game",
   "version": "1.0.0",
   "company": "my.society.com",
-  "language": "dascript"
+  "language": "wren"
 }

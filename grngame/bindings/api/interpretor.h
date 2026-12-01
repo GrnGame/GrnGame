@@ -9,6 +9,7 @@ typedef enum
 {
     PY_SCRIPT,
     DAS_SCRIPT,
+    WREN_SCRIPT,
 } SCRIPTING_LANGUAGE;
 
 bool ScriptRun(const char *filename);

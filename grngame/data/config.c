@@ -170,6 +170,10 @@ AppInfo *ParseConfig(const unsigned char *memory, uint32 size)
     {
         info->scripting_langage = PY_SCRIPT;
     }
+    else if (strcmp("wren", language) == 0)
+    {
+        info->scripting_langage = WREN_SCRIPT;
+    }
     else
     {
         LOG_WARNING("Unsupported scripting language '%s' in %s, defaulting to python", language, CONFIG_FILE);

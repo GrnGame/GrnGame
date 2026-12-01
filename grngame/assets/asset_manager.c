@@ -23,7 +23,7 @@ static Texture CreateDefaultTexture(void)
     texture.h = 16;
 
     texture.texture =
-        SDL_CreateTexture(g_app.renderer.renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STATIC, 16, 16);
+        SDL_CreateTexture(g_app.renderer.renderer, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, 16, 16);
     SetPixelArtFilter(texture.texture);
     uint32 pixels[16 * 16];
 
@@ -80,6 +80,7 @@ bool AssetManagerLoadFolder(const char *folder)
 
     DirWalk(folder, CollectSoundCallback, NULL);
     uint32 sound_count = (uint32)kv_size(g_app.asset_manager.sound_list);
+
     if (!LoadSoundFilesParallel())
         return false;
 
@@ -131,7 +132,8 @@ static bool LoadEmbeddedAtlas(void)
     if (count == 0)
     {
         LOG_WARNING("No atlas found in %s", ASSETS_PAK);
-        return false;
+        // yes is true because if no textures , no atlas but can be false
+        return true;
     }
     LOG_DEBUG("%u atlas have been reads", count);
     return true;
@@ -141,7 +143,7 @@ static bool LoadEmbeddedAtlasEntries(void)
 {
     uint32 count = 0;
     ArchiveAssetData *assets_data = ReadArchiveAssetsData(ASSETS_PAK, &count);
-    if (!assets_data || count == 0)
+    if (!assets_data)
         return false;
 
     khash_t(TextureMap) *map = g_app.asset_manager.texture_map;
@@ -191,7 +193,11 @@ bool AssetManagerLoadFolderFromMemory(const char *folder)
             kv_push(const char *, g_app.asset_manager.sound_list, file->name);
     }
 
-    LoadSoundFilesParallel();
+    if (!LoadSoundFilesParallel())
+    {
+        LoadSoundFilesWait();
+        return false;
+    }
 
     if (!LoadEmbeddedAtlas())
         return false;

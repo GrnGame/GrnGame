@@ -172,8 +172,6 @@ static HOT void RenderFrame(void)
 
     RendererClear(&g_app.renderer);
     CallOnRender();
-    TextureDraw("Escalier", 10, 10, 10, 30, 255);
-    TextureDraw("PILLIER1", 10, 10, 10, 0, 120);
     ApplyBlackStripes();
     RendererPresent(&g_app.renderer);
 }
@@ -264,6 +262,9 @@ const char *GetMainFile(void)
 
     case PY_SCRIPT:
         return MAIN_FILE_PY;
+
+    case WREN_SCRIPT:
+        return MAIN_FILE_WREN;
 
     default:
         LOG_ERROR("Unknown scripting language used. Set main file to: %s", MAIN_FILE_PY);

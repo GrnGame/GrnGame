@@ -41,7 +41,7 @@ bool FileIsLoadableImage(const char *file)
         return false;
 
     // null terminated so we can loop on it in the following loop
-    static const char *exts[] = {"jpg", "jpeg", "png", NULL};
+    static const char *exts[] = {"jpg", "jpeg", "png", "qoi", NULL};
 
     // exts[i] will be false when it will reach NULL
     for (int32 i = 0; exts[i]; ++i)
@@ -59,7 +59,7 @@ bool FileIsLoadableScript(const char *file)
 
     // null terminated so we can loop on it in the following loop
     // todo : remove py or das if config language is py or das
-    static const char *exts[] = {"das", "py", "qoi", NULL};
+    static const char *exts[] = {"das", "py", "wren", NULL};
 
     // exts[i] will be false when it will reach NULL
     for (int32 i = 0; exts[i]; ++i)

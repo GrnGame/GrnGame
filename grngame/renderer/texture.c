@@ -23,7 +23,6 @@ bool TextureDraw(const char *name, float32 x, float32 y, uint8 c, int16 r, uint8
     if (!find)
     {
         LOG_WARNING("Impossible to get texture: %s,default is set to 16x16", name);
-        return false;
     }
 
     sdl_tex = tex.texture;
@@ -34,10 +33,11 @@ bool TextureDraw(const char *name, float32 x, float32 y, uint8 c, int16 r, uint8
     if (!find)
     {
         LOG_WARNING("Impossible to get texture: %s,default is set to 16x16", name);
-        return false;
     }
-
-    sdl_tex = kv_A(g_app.asset_manager.atlas, tex.atlas_pos).texture;
+    if (find)
+        sdl_tex = kv_A(g_app.asset_manager.atlas, tex.atlas_pos).texture;
+    else
+        sdl_tex = g_app.asset_manager.default_texture.texture;
     src = (SDL_FRect){.x = tex.positions.x, .y = tex.positions.y, .w = tex.size.x, .h = tex.size.y};
     src_ptr = &src;
     w = tex.size.x;

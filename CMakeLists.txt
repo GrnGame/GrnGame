@@ -152,6 +152,7 @@ target_link_libraries(grngame PUBLIC
         yyjson
         libDaScript
         pocketpy
+        wren
 )
 
 target_include_directories(grngame PUBLIC

@@ -17,6 +17,7 @@
 #include "kvec.h"
 #include "thread.h"
 #include "grngame/assets/cooker_manager.h"
+#include "grngame/bindings/wren/api/interpretor.h"
 
 BEGIN_DECLARATIONS
 
@@ -64,6 +65,8 @@ typedef struct
     ThreadManager thread_manager;
     kvec_t(HotreloadQueueElement) queue;
     AppInfo info;
+
+    WrenManager *wren_manager;
     bool request_stop;
 
 } App;
@@ -90,6 +93,7 @@ extern bool request_stop;
 
 #define MAIN_FILE_PY "scripts/main.py"
 #define MAIN_FILE_DAS "scripts/main.das"
+#define MAIN_FILE_WREN "scripts/main.wren"
 
 #define ASSET_FOLDER "assets"
 
