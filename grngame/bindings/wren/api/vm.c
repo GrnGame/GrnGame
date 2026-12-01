@@ -12,10 +12,17 @@
 void RegisterVec2Module(void);
 void RegisterWindowModule(void);
 
+void RegisterEventModule(void);
+void RegisterLogModule(void);
+void RegisterExitModule(void);
+
 static void RegisterWrenModules(void)
 {
     RegisterWindowModule();
     RegisterVec2Module();
+    RegisterEventModule();
+    RegisterLogModule();
+    RegisterExitModule();
 }
 
 // "call()", "call(_)", "call(_,_)" ...

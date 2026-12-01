@@ -3,7 +3,7 @@
 #include "grngame/core/window.h"
 #include "wren.h"
 
-// ---- setters ----
+// setters
 
 static void window_set_size(WrenVM *vm)
 {
@@ -55,7 +55,7 @@ static void window_set_version(WrenVM *vm)
     WindowInfoSetVersion(wrenGetSlotString(vm, 1));
 }
 
-// ---- update ----
+// update
 
 static void window_apply_config(WrenVM *vm)
 {
@@ -63,7 +63,7 @@ static void window_apply_config(WrenVM *vm)
     WindowApplyConfig();
 }
 
-// ---- getters ----
+// getters
 
 static void window_get_scale(WrenVM *vm)
 {

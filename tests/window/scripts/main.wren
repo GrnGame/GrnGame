@@ -1,4 +1,4 @@
-import "std/wren/all" for Window, Vec2
+import "std/wren/all" for Window, Vec2,Exit
 
 class Main {
     static check_(name, ok) {
@@ -46,7 +46,7 @@ class Main {
     }
 
     static on_update(dt) {
-        if (__done) return
+        if (__done) Exit.engine_stop()
         __frame = __frame + 1
         if (__frame == __verify_frame) test_window_verify_()
     }
