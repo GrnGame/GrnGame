@@ -212,16 +212,23 @@ CPMAddPackage(
 )
 
 # ios error conversion without this compilation macros
-if (APPLE AND TARGET libDaScript_runtime)
-    target_compile_options(libDaScript_runtime PRIVATE
-            -Wno-error
-            -Wno-shorten-64-to-32
-            -Wno-missing-field-initializers
-    )
-
+if (APPLE)
+    foreach (_das_target libDaScript libDaScript_runtime)
+        if (TARGET ${_das_target})
+            target_compile_options(${_das_target} PRIVATE
+                    -Wno-error
+                    -Wno-shorten-64-to-32
+                    -Wno-missing-field-initializers
+            )
+            set_target_properties(${_das_target} PROPERTIES
+                    XCODE_ATTRIBUTE_GCC_WARN_64_TO_32_BIT_CONVERSION "NO"
+                    XCODE_ATTRIBUTE_GCC_TREAT_WARNINGS_AS_ERRORS "NO"
+            )
+        endif ()
+    endforeach ()
 endif ()
 
-# ios error change file 
+# ios error change file
 set(_das_fio "${daScript_SOURCE_DIR}/src/builtin/module_builtin_fio.cpp")
 if (EXISTS "${_das_fio}")
     file(READ "${_das_fio}" _das_fio_txt)
