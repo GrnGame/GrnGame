@@ -1,4 +1,4 @@
-#include "grngame/core/app.h"
+#include "../grngame/core/app/app.h"
 #include <stdio.h>
 
 #if defined(GRNGAME_ANDROID)

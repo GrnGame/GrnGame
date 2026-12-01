@@ -2,7 +2,7 @@
 #include "interpretor.h"
 #include "vm.h"
 #include "grngame/bindings/api/callback.h"
-#include "grngame/core/app.h"
+#include "../../../core/app/app.h"
 #include "grngame/utils/array.h"
 #include "grngame/utils/attributes.h"
 

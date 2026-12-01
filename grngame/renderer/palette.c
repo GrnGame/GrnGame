@@ -2,7 +2,7 @@
 #include "SDL3/SDL_pixels.h"
 #include "cielab.h"
 #include "grngame/assets/load.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include "kvec.h"
 #include <grngame/utils/string_compat.h>

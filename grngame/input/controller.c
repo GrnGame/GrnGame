@@ -1,5 +1,5 @@
 #include "controller.h"
-#include "../core/app.h"
+#include "../core/app/app.h"
 #include "SDL3/SDL_gamepad.h"
 #include "SDL3/SDL_joystick.h"
 #include "SDL3/SDL_stdinc.h"

@@ -1,5 +1,5 @@
 
-#include "grngame/core/app.h"
+#include "../../../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include "grngame/utils/attributes.h"
 #include "wren.h"

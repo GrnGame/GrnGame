@@ -2,7 +2,7 @@
 #include "../math/types.h"
 #include "SDL3/SDL_video.h"
 #include "cglm/types-struct.h"
-#include "grngame/core/app.h"
+#include "app/app.h"
 #include <stdbool.h>
 
 BEGIN_DECLARATIONS

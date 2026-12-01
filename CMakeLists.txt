@@ -269,6 +269,6 @@ target_link_libraries(Runtime PRIVATE grngame)
 # tests
 include(cmake/tests.cmake)
 grn_setup_tests(
-        TARGET_TESTS engine_work
+        TARGET_TESTS engine_work save pad_connect
         AUTO_TESTS window engine_work
 )

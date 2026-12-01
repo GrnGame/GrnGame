@@ -1,4 +1,4 @@
-#include "grngame/core/app.h"
+#include "../../../core/app/app.h"
 #include "wren.h"
 #include "grngame/bindings/wren/api/register.h"
 

@@ -1,4 +1,4 @@
-#include "../core/app.h"
+#include "../core/app/app.h"
 #include "grngame/dev/logging.h"
 
 const char *InputTextGet()

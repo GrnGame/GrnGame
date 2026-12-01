@@ -2,7 +2,7 @@
 #include "SDL3/SDL_surface.h"
 #include "cglm/types-struct.h"
 #include "grngame/assets/asset_manager.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include "grngame/math/types.h"
 #include "grngame/utils/attributes.h"

@@ -1,5 +1,5 @@
 #include "paths.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/data/file.h"
 #include "grngame/dev/logging.h"
 #include "grngame/math/types.h"
@@ -145,9 +145,24 @@ char *PathFromExecutableDirectory(const char *relative)
 char *PathFromAndroidStorage(const char *file)
 {
 #ifdef GRNGAME_ANDROID
+    if (UNLIKELY(file == NULL))
+        return NULL;
+
     const char *path = SDL_GetAndroidInternalStoragePath();
+    if (UNLIKELY(path == NULL))
+    {
+        LOG_ERROR("Failed to get Android internal storage path: %s", SDL_GetError());
+        return NULL;
+    }
+
+    while (*file == '/' || *file == '\\')
+        file++;
+
     uint32 n = (uint32)strlen(path) + (uint32)strlen(file) + 2;
     char *out = malloc(n);
+    if (UNLIKELY(out == NULL))
+        return NULL;
+
     snprintf(out, n, "%s/%s", path, file);
     return out;
 #else
@@ -158,16 +173,21 @@ char *PathFromAndroidStorage(const char *file)
 // need to free
 char *PathFromStorage(const char *file)
 {
-#ifndef GRNGAME_WASM
+#if defined(GRNGAME_ANDROID)
+    return PathFromAndroidStorage(file);
+#elif !defined(GRNGAME_WASM)
     char *base = SDL_GetPrefPath(g_app.info.company, g_app.info.name);
-    if (!base)
+    if (UNLIKELY(base == NULL))
     {
-        LOG_ERROR("Failed to get storage of the app");
+        LOG_ERROR("Failed to get storage of the app: %s", SDL_GetError());
         return NULL;
     }
+
     uint32 n = (uint32)strlen(base) + (uint32)strlen(file) + 1;
-    char *out = (char *)malloc(n);
-    snprintf(out, n, "%s%s", base, file);
+    char *out = malloc(n);
+    if (UNLIKELY(out != NULL))
+        snprintf(out, n, "%s%s", base, file);
+
     SDL_free(base);
     return out;
 #else

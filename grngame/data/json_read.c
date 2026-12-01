@@ -8,7 +8,7 @@
 #include "grngame/utils/string_compat.h"
 #include "kvec.h"
 #include "yyjson.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include <stdlib.h>
 #include <string.h>
 

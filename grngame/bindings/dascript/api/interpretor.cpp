@@ -2,7 +2,7 @@
 #include "interpretor.h"
 #include "grngame/assets/cooker_manager.h"
 #include "grngame/bindings/dascript/api/callback.h"
-#include "grngame/core/app.h"
+#include "../../../core/app/app.h"
 #include "grngame/platform/paths.h"
 #include <cstdlib>
 

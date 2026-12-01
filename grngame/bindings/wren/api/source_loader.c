@@ -1,6 +1,6 @@
 #include "vm.h"
 #include "grngame/assets/cooker_manager.h"
-#include "grngame/core/app.h"
+#include "../../../core/app/app.h"
 #include "grngame/data/file.h"
 #include "grngame/platform/paths.h"
 #include <grngame/utils/string_compat.h>

@@ -1,6 +1,6 @@
 #pragma once
-#include "../input/input_manager.h"
-#include "../math/types.h"
+#include "../../input/input_manager.h"
+#include "../../math/types.h"
 #include "SDL3/SDL_pixels.h"
 #include "grngame/assets/asset_manager.h"
 #include "grngame/audio/sound_manager.h"
@@ -15,9 +15,10 @@
 #include "grngame/utils/macro.h"
 #include "khash.h"
 #include "kvec.h"
-#include "thread.h"
+#include "../thread.h"
 #include "grngame/assets/cooker_manager.h"
 #include "grngame/bindings/wren/api/interpretor.h"
+#include "grngame/data/save.h"
 
 BEGIN_DECLARATIONS
 
@@ -67,7 +68,7 @@ typedef struct
     ThreadManager thread_manager;
     kvec_t(HotreloadQueueElement) queue;
     AppInfo info;
-
+    SaveManager save_manager;
     WrenManager *wren_manager;
     bool request_stop;
 
@@ -102,5 +103,8 @@ extern bool request_stop;
 #define DATA_FOLDER "data"
 
 #define DATA_GAME_DB "data/gamecontrollerdb.txt"
+
+// game date we save in internal storage for engine
+#define GAME_DATA_NAME "GrnGameInfo"
 
 END_DECLARATIONS

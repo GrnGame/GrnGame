@@ -1,7 +1,7 @@
 #include "renderer.h"
 #include "../math/types.h"
 #include "SDL3/SDL_error.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/data/file.h"
 #include "grngame/dev/logging.h"
 #include "grngame/utils/attributes.h"

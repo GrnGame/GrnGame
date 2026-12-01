@@ -1,4 +1,4 @@
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include <SDL3/SDL.h>
 
 void RemoveTaskBarIconColor()

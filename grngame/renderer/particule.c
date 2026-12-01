@@ -2,7 +2,7 @@
 
 #include "SDL3/SDL_stdinc.h"
 #include "cglm/cglm.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/utils/attributes.h"
 #include "grngame/utils/clear.h"
 #include "grngame/utils/random.h"

@@ -1,6 +1,6 @@
 #include "cielab.h"
 #include "SDL3/SDL_pixels.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/utils/attributes.h"
 #include "kvec.h"
 #include <cglm/cglm.h>

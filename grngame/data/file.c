@@ -178,3 +178,34 @@ bool FileMove(const char *src, const char *dst)
     // rename can fail across volumes: fall back to copy + remove
     return FileCopy(src, dst) && PathRemove(src);
 }
+
+bool CreateDirectory(const char *path)
+{
+    if (!SDL_CreateDirectory(path))
+    {
+        LOG_ERROR("failed to create directory:%s", SDL_GetError());
+        return false;
+    }
+    return true;
+}
+
+bool EnsureParentDirectory(const char *file_path)
+{
+    char *dir = strdup(file_path);
+
+    char *last_slash = strrchr(dir, '/');
+    char *last_backslash = strrchr(dir, '\\');
+    char *sep = last_slash > last_backslash ? last_slash : last_backslash;
+
+    if (sep && sep != dir)
+    {
+        *sep = '\0';
+        if (!CreateDirectory(dir))
+        {
+            return false;
+        }
+    }
+
+    free(dir);
+    return true;
+}

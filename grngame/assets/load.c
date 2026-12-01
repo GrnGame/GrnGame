@@ -5,7 +5,7 @@
 #include "SDL3_mixer/SDL_mixer.h"
 #include "grngame/assets/asset_manager.h"
 #include "cooker_manager.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/core/thread.h"
 #include "grngame/data/file.h"
 #include "grngame/dev/logging.h"

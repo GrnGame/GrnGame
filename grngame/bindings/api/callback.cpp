@@ -2,7 +2,7 @@
 #include "grngame/bindings/dascript/api/callback.h"
 #include "grngame/bindings/python/api/callback.h"
 #include "grngame/bindings/wren/api/callback.h"
-#include "grngame/core/app.h"
+#include "../../core/app/app.h"
 
 bool CallBack(CallbackArg *args, uint16 name)
 {

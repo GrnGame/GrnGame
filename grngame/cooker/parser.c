@@ -1,6 +1,6 @@
 #include "parser.h"
 #include "write.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/platform/directories.h"
 #include "grngame/platform/paths.h"
 #include "grngame/utils/clear.h"

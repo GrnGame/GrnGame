@@ -5,7 +5,7 @@
 #include "grngame/utils/macro.h"
 #include "kvec.h"
 #include "stdbool.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 
 #include <yyjson.h>
 

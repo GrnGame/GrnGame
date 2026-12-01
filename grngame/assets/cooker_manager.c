@@ -3,7 +3,7 @@
 #include "grngame/cooker/parser.h"
 #include "grngame/cooker/read.h"
 #include "grngame/cooker/write.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include "grngame/utils/clear.h"
 #include <stdlib.h>

@@ -3,7 +3,7 @@
 #include "grngame/assets/load.h"
 #include "cooker_manager.h"
 #include "grngame/cooker/read.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include "grngame/dev/tracy.h"
 #include "grngame/platform/directories.h"

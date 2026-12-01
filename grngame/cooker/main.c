@@ -1,5 +1,5 @@
 #include "parser.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/data/json_read.h"
 
 #include <stdbool.h>

@@ -2,7 +2,7 @@
 #include "grngame/bindings/dascript/api/interpretor.h"
 #include "grngame/bindings/python/api/interpretor.h"
 #include "grngame/bindings/wren/api/interpretor.h"
-#include "grngame/core/app.h"
+#include "../../core/app/app.h"
 
 bool ScriptRun(const char *filename)
 {

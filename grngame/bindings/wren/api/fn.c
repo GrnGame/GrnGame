@@ -1,4 +1,4 @@
-#include "grngame/core/app.h"
+#include "../../../core/app/app.h"
 #include "grngame/dev/logging.h"
 
 void WriteFn(WrenVM *vm, const char *text)

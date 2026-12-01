@@ -1,5 +1,5 @@
 #include "thread.h"
-#include "grngame/core/app.h"
+#include "app/app.h"
 #include "grngame/dev/logging.h"
 #include <SDL3/SDL.h>
 #include <stdlib.h>

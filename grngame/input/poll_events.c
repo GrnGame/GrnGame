@@ -1,4 +1,4 @@
-#include "../core/app.h"
+#include "../core/app/app.h"
 #include "cglm/types-struct.h"
 #include "controller.h"
 #include "grngame/core/window.h"

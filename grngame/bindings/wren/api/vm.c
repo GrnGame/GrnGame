@@ -5,7 +5,7 @@
 #include "fn.h"
 #include "register.h"
 #include "source_loader.h"
-#include "grngame/core/app.h"
+#include "../../../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include "grngame/utils/array.h"
 
@@ -18,6 +18,7 @@ void RegisterKeyboardModule(void);
 void RegisterControllerModule(void);
 void RegisterTimeModule(void);
 
+void RegisterSaveModule(void);
 static void RegisterWrenModules(void)
 {
     RegisterWindowModule();
@@ -28,6 +29,7 @@ static void RegisterWrenModules(void)
     RegisterKeyboardModule();
     RegisterControllerModule();
     RegisterTimeModule();
+    RegisterSaveModule();
 }
 
 // "call()", "call(_)", "call(_,_)" ...

@@ -7,3 +7,4 @@ import "std/wren/input/keyboard/key_code" for KeyCode
 import "std/wren/input/pad/pad" for Pad
 import "std/wren/core/event" for Event
 import "std/wren/core/time" for Time
+import "std/wren/data/save" for Save

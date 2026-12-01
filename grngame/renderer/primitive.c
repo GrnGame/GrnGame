@@ -1,6 +1,6 @@
 #include "primitive.h"
 #include "../utils/attributes.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/math/types.h"
 #include "kvec.h"
 #include "renderer.h"

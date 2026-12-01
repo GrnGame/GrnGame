@@ -2,7 +2,7 @@
 #include "../math/types.h"
 #include "SDL3/SDL_init.h"
 #include "SDL3/SDL_video.h"
-#include "app.h"
+#include "app/app.h"
 #include "cglm/types-struct.h"
 #include "grngame/audio/sound.h"
 #include "grngame/renderer/renderer.h"

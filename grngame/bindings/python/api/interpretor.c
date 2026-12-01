@@ -1,7 +1,7 @@
 #include "interpretor.h"
 #include "callback.h"
 #include "grngame/assets/cooker_manager.h"
-#include "grngame/core/app.h"
+#include "../../../core/app/app.h"
 #include "grngame/platform/paths.h"
 bool PyScriptRun(const char *filename)
 {

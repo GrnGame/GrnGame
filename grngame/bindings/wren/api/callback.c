@@ -1,5 +1,5 @@
 #include "grngame/bindings/wren/api/callback.h"
-#include "grngame/core/app.h"
+#include "../../../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include <wren.h>
 #include "event_callback.h"

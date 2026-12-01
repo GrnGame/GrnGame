@@ -1,5 +1,5 @@
 #include "clear.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 
 void ClearAll()
 {

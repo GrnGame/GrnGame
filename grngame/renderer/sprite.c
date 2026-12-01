@@ -1,6 +1,6 @@
 #include "sprite.h"
 #include "SDL3/SDL_surface.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include "renderer.h"
 #include "texture.h"

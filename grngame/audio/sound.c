@@ -1,7 +1,7 @@
 #include "sound.h"
 #include "cglm/util.h"
 #include "filter.h"
-#include "grngame/core/app.h"
+#include "../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include <SDL3_mixer/SDL_mixer.h>
 #include <math.h>

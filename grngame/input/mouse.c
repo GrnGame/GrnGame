@@ -1,5 +1,5 @@
 #include "mouse.h"
-#include "../core/app.h"
+#include "../core/app/app.h"
 #include "SDL3/SDL_error.h"
 #include "cglm/types-struct.h"
 #include "grngame/core/window.h"

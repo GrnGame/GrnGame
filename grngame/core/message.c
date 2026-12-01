@@ -1,6 +1,6 @@
 #include "SDL3/SDL.h"
 #include "SDL3/SDL_messagebox.h"
-#include "grngame/core/app.h"
+#include "app/app.h"
 #include "grngame/math/types.h"
 
 int32 MessageBoxWindow(const char *text)
