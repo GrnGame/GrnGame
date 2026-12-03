@@ -8,18 +8,18 @@ BEGIN_DECLARATIONS
 
 typedef struct
 {
-    int32 x, y;
+    vec2s pos;
     bool left_pressed;
     bool left_just_pressed;
     bool right_pressed;
     bool right_just_pressed;
     bool left_just_released;
     bool right_just_released;
-    float32 scroll_x;
-    float32 scroll_y;
+    vec2s scroll;
 } Mouse;
 
-vec2s GetMousePosition();
+// intern
+vec2s GetMouseState();
 
 bool MouseLeftPressed();
 bool MouseLeftJustPressed();
@@ -29,11 +29,9 @@ bool MouseRightPressed();
 bool MouseRightJustPressed();
 bool MouseRightJustReleased();
 
-int32 MouseX();
-int32 MouseY();
-float32 MouseScrollX();
-float32 MouseScrollY();
-void MoveMouse(int16 x, int16 y);
+vec2s GetMousePosition();
+vec2s GetMouseScroll();
+void MoveMouse(vec2s pos);
 bool MouseShowCursor();
 bool MouseHideCursor();
 

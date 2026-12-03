@@ -124,7 +124,7 @@ void WindowInfoSetForceUniverseScale(bool force)
     g_app.info.force_universe_scale = force;
 }
 
-// ---------- Getters ----------
+// getters
 
 bool WindowConfigureScale(uint8 scalex, uint8 scaley)
 {
@@ -170,8 +170,6 @@ ivec2s WindowDimensions(SDL_Window *window)
         LOG_ERROR("Failed to get window dimensions: %s", SDL_GetError());
     return result;
 }
-
-// ---------- Resize / stripes ----------
 
 void ApplyResizing(float32 width, float32 height)
 {

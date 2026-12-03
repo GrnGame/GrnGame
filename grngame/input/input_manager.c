@@ -4,16 +4,14 @@
 InputManager InputManagerCreate()
 {
     InputManager m = {
-        .mouse = {.x = 0,
-                  .y = 0,
+        .mouse = {.pos = {.x = 0, .y = 0},
                   .left_pressed = false,
                   .left_just_pressed = false,
                   .left_just_released = false,
                   .right_pressed = false,
                   .right_just_pressed = false,
                   .right_just_released = false,
-                  .scroll_x = 0,
-                  .scroll_y = 0},
+                  .scroll = {.x = 0, .y = 0}},
         .drop_file = {0},
         .keyboard = {0},
         .controllers = {0},

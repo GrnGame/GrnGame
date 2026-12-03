@@ -56,8 +56,8 @@ static void ResetInputManagerKeys()
     im->mouse.right_just_pressed = false;
     im->mouse.left_just_released = false;
     im->mouse.right_just_released = false;
-    im->mouse.scroll_x = 0;
-    im->mouse.scroll_y = 0;
+    im->mouse.scroll.x = 0;
+    im->mouse.scroll.y = 0;
     for (int16 i = 0; i < MAX_KEYBOARDS; i++)
     {
         CLEAR(im->keyboard[i].key_just_pressed, 0);
@@ -73,10 +73,11 @@ static void ResetInputManagerKeys()
 
 static void UpdateMousePosition()
 {
-    vec2s i = GetMousePosition();
+    vec2s i = GetMouseState();
     uint8 coeff = WindowGetScale();
-    g_app.input_manager.mouse.x = (int32)SDL_roundf(i.x / (float32)coeff - g_app.info.offset_x);
-    g_app.input_manager.mouse.y = (int32)SDL_roundf(i.y / (float32)coeff - g_app.info.offset_y);
+    i.x = PIXEL_ALIGN(i.x / (float32)coeff - g_app.info.offset_x);
+    i.y = PIXEL_ALIGN(i.x / (float32)coeff - g_app.info.offset_x);
+    g_app.input_manager.mouse.pos = i;
 }
 
 static void BackspaceTextInput()
@@ -170,8 +171,8 @@ HOT void PollEvents()
             }
             break;
         case SDL_EVENT_MOUSE_WHEEL:
-            im->mouse.scroll_y = event.wheel.y;
-            im->mouse.scroll_x = event.wheel.x;
+            im->mouse.scroll.y = event.wheel.y;
+            im->mouse.scroll.x = event.wheel.x;
             break;
         case SDL_EVENT_DROP_FILE:
             if (event.drop.data)

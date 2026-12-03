@@ -19,6 +19,7 @@ void RegisterControllerModule(void);
 void RegisterTimeModule(void);
 
 void RegisterSaveModule(void);
+void RegisterMouseModule(void);
 static void RegisterWrenModules(void)
 {
     RegisterWindowModule();
@@ -30,6 +31,7 @@ static void RegisterWrenModules(void)
     RegisterControllerModule();
     RegisterTimeModule();
     RegisterSaveModule();
+    RegisterMouseModule();
 }
 
 // "call()", "call(_)", "call(_,_)" ...

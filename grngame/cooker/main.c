@@ -1,5 +1,6 @@
 #include "parser.h"
 #include "../core/app/app.h"
+#include "grngame/data/config.h"
 #include "grngame/data/json_read.h"
 
 #include <stdbool.h>
@@ -28,7 +29,7 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    AppInfo *app_info = ParseConfig(NULL, 0);
+    AppInfo *app_info = GetJsonConfig();
     if (!app_info)
     {
         fprintf(stderr, "Cooker: ParseConfig failed\n");

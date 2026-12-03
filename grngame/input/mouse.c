@@ -7,7 +7,7 @@
 #include "grngame/math/types.h"
 #include <SDL3/SDL_mouse.h>
 
-vec2s GetMousePosition()
+vec2s GetMouseState()
 {
     float32 mx, my;
     SDL_GetMouseState(&mx, &my);
@@ -38,28 +38,22 @@ bool MouseRightJustReleased()
 {
     return g_app.input_manager.mouse.right_just_released;
 }
-int32 MouseX()
+
+vec2s GetMousePosition()
 {
-    return g_app.input_manager.mouse.x;
-}
-int32 MouseY()
-{
-    return g_app.input_manager.mouse.y;
-}
-float32 MouseScrollX()
-{
-    return g_app.input_manager.mouse.scroll_x;
-}
-float32 MouseScrollY()
-{
-    return g_app.input_manager.mouse.scroll_y;
+    return g_app.input_manager.mouse.pos;
 }
 
-void MoveMouse(int16 x, int16 y)
+vec2s GetMouseScroll()
+{
+    return g_app.input_manager.mouse.scroll;
+}
+
+void MoveMouse(vec2s pos)
 {
     uint8 coeff = WindowGetScale();
-    float32 mx = (((float32)x + g_app.info.offset_x) * (float32)coeff);
-    float32 my = (((float32)y + g_app.info.offset_y) * (float32)coeff);
+    float32 mx = PIXEL_ALIGN(((float32)pos.x + g_app.info.offset_x) * (float32)coeff);
+    float32 my = PIXEL_ALIGN(((float32)pos.y + g_app.info.offset_y) * (float32)coeff);
     SDL_WarpMouseInWindow(g_app.window, mx, my);
 }
 

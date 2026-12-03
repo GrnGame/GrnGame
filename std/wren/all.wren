@@ -8,3 +8,4 @@ import "std/wren/input/pad/pad" for Pad
 import "std/wren/core/event" for Event
 import "std/wren/core/time" for Time
 import "std/wren/data/save" for Save
+import "std/wren/input/mouse/mouse" for Mouse
