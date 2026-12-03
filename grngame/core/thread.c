@@ -193,7 +193,7 @@ void ThreadManagerWait(void)
 Mutex *MutexCreate(void)
 {
 #ifdef NO_THREADS_WASM
-(void);
+    (void);
 #else
     Mutex *m = SDL_CreateMutex();
     if (UNLIKELY(m == NULL))
