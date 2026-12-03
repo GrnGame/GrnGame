@@ -9,11 +9,18 @@ ANDROID_BUILD_DIR = Path("android-build")
 ANDROID_DIST_DIR = Path("android")
 IOS_SCRIPT = Path("xcode_ios_project.py")
 
-SERVER_PLATFORM = "server"
+SERVER_PLATFORMS = {
+    "web-threads": "wasm-threads",
+    "web-nothreads": "wasm-nothreads",
+}
+
+SERVER_COMMON_FILES = ["server.py", "index.html", "logo.png"]
+WASM_FILES = ["runtime-wasm.js", "runtime-wasm.wasm"]
+
 IOS_PLATFORM = "ios-arm64"
 
 PLATFORMS = [
-    SERVER_PLATFORM,
+    *SERVER_PLATFORMS,
     "linux-x86_64",
     "linux-arm64",
     "macos-x86_64",
@@ -21,14 +28,6 @@ PLATFORMS = [
     "windows-x64",
     "windows-arm64",
     IOS_PLATFORM,
-]
-
-SERVER_FILES = [
-    "server.py",
-    "index.html",
-    "logo.png",
-    "runtime-wasm.js",
-    "runtime-wasm.wasm",
 ]
 
 RUNTIME_BINARIES = {
@@ -92,8 +91,11 @@ def clean_dist(project_dir: Path) -> None:
 
 
 def bundle_server_files(runtime_dir: Path, dist_dir: Path) -> None:
-    for filename in SERVER_FILES:
-        copy_required_file(runtime_dir / filename, dist_dir / SERVER_PLATFORM)
+    for platform, wasm_folder in SERVER_PLATFORMS.items():
+        for filename in SERVER_COMMON_FILES:
+            copy_required_file(runtime_dir / filename, dist_dir / platform)
+        for filename in WASM_FILES:
+            copy_required_file(runtime_dir / wasm_folder / filename, dist_dir / platform)
 
 
 def bundle_binaries(runtime_dir: Path, dist_dir: Path) -> None:
@@ -149,6 +151,7 @@ def bundle_assets_pak(project_dir: Path) -> None:
     assets_pak = project_dir / ASSETS_PAK
     require_assets_bundle(assets_pak)
 
+    dist_dir = project_dir / DIST_DIR
     android_assets = dist_dir / ANDROID_DIST_DIR / "app" / "src" / "main" / "assets"
     android_assets.mkdir(parents=True, exist_ok=True)
     shutil.copy2(assets_pak, android_assets / assets_pak.name)

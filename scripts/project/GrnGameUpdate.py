@@ -10,7 +10,7 @@ STD_DIR = Path("std")
 GAME_CONTROLLER_DB = DATA_DIR / "gamecontrollerdb.txt"
 
 EMBEDDED_PATTERN = "Embedded-*"
-RUNTIME_PATTERN = "desktop-*"
+DESKTOP_PATTERN = "desktop-*"
 
 
 def require_file(path: Path) -> None:
@@ -45,7 +45,7 @@ def find_embedded(project_model: Path) -> Path:
 
 
 def find_runtime(project_model: Path) -> Path:
-    return find_executable(project_model, RUNTIME_PATTERN, RUNTIME_PATTERN)
+    return find_executable(project_model, DESKTOP_PATTERN, DESKTOP_PATTERN)
 
 
 def replace_binary(binary: Path, dir_to: Path, pattern: str) -> None:
@@ -60,7 +60,7 @@ def update_embedded(dir_from: Path, dir_to: Path) -> None:
 
 
 def update_runtime(dir_from: Path, dir_to: Path) -> None:
-    replace_binary(find_runtime(dir_from), dir_to, RUNTIME_PATTERN)
+    replace_binary(find_runtime(dir_from), dir_to, DESKTOP_PATTERN)
 
 
 def update_game_data(dir_from: Path, dir_to: Path) -> None:

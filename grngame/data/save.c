@@ -270,7 +270,7 @@ bool SaveDelete(const char *name)
 
     char *path = ResolveSavePath(name);
 
-    bool removed = PathRemove(path);
+    bool removed = FileRemove(path);
     free(path);
     return removed;
 }

@@ -3,12 +3,13 @@
 #include "grngame/data/json_read.h"
 #include "grngame/data/sqlite.h"
 #include "grngame/dev/logging.h"
+#include "grngame/data/config.h"
 
 #include <stdlib.h>
 
 static InitResult LoadAppConfig(void)
 {
-    AppInfo *info = ParseConfig(NULL, 0);
+    AppInfo *info = GetJsonConfig();
     if (info == NULL)
     {
         LOG_ERROR("%s", "Failed to parse : somes parameters arent here");
@@ -28,7 +29,7 @@ static InitResult LoadAppConfigEmbedded(void)
         return INIT_CONFIG_FAILED;
     }
 
-    AppInfo *info = ParseConfig(asset->data, asset->size);
+    AppInfo *info = GetJsonConfigFromMemory(asset->data, asset->size);
     if (info == NULL)
     {
         LOG_ERROR("Failed to parse %s : somes parameters arent here", CONFIG_FILE);

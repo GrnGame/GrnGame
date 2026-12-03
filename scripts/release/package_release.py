@@ -13,7 +13,9 @@ ANDROID_BUILD_DIR = Path("android-build")
 GAME_CONTROLLER_DB = Path("grngame/input/gamecontrollerdb.txt")
 
 CONFIG_FILE = RESSOURCES_DIR / "config.json"
-MAIN_SCRIPT = RESSOURCES_DIR / "main.wren"
+MAIN_SCRIPT_W = RESSOURCES_DIR / "main.wren"
+MAIN_SCRIPT_D = RESSOURCES_DIR / "main.das"
+MAIN_SCRIPT_P = RESSOURCES_DIR / "main.py"
 LOGO_FILE = RESSOURCES_DIR / "logo.png"
 
 SETUP_SCRIPTS_DIR = SCRIPTS_DIR / "project"
@@ -49,9 +51,15 @@ RUNTIME_ARTIFACTS = [
     "runtime-windows-x64",
     "runtime-windows-arm64",
     "runtime-ios-arm64",
-    "runtime-wasm",
 ]
 
+# this is runtime too
+WASM_ARTIFACTS = {
+    "runtime-wasm-threads": "wasm-threads",
+    "runtime-wasm-nothreads": "wasm-nothreads",
+}
+
+# this too
 ANDROID_ARTIFACTS = {
     "arm64-v8a": "runtime-android-arm64-v8a",
     "x86_64": "runtime-android-x86_64",
@@ -114,7 +122,9 @@ def bundle_project_model(stage_dir: Path) -> None:
         (model_dir / name).mkdir(parents=True, exist_ok=True)
 
     copy_file(CONFIG_FILE, model_dir / "config")
-    copy_file(MAIN_SCRIPT, model_dir / "scripts")
+    copy_file(MAIN_SCRIPT_D, model_dir / "scripts")
+    copy_file(MAIN_SCRIPT_P, model_dir / "scripts")
+    copy_file(MAIN_SCRIPT_W, model_dir / "scripts")
     copy_file(GAME_CONTROLLER_DB, model_dir / "data")
     copy_folder(STD_DIR, model_dir / "std")
 
@@ -181,6 +191,18 @@ def bundle_android_libs(android_dst: Path) -> None:
             copy_file(lib, android_dst / "app" / "jni" / "src" / abi)
 
 
+def bundle_wasm_runtimes(stage_dir: Path) -> None:
+    for artifact_name, folder in WASM_ARTIFACTS.items():
+        artifact = ARTIFACTS_DIR / artifact_name
+
+        if artifact.is_dir():
+            copy_folder(
+                resolve_runtime_source(artifact),
+                runtime_dir(stage_dir) / folder,
+                ignore=IGNORED_FILES,
+            )
+
+
 def bundle_android(stage_dir: Path) -> None:
     android_dst = runtime_dir(stage_dir) / "android-build"
 
@@ -202,6 +224,7 @@ def build_stage(platform: str, stage_dir: Path) -> None:
     bundle_server_index(stage_dir)
     bundle_desktop_binary(platform, stage_dir)
     bundle_runtimes(stage_dir)
+    bundle_wasm_runtimes(stage_dir)
     bundle_android(stage_dir)
     bundle_ios_script(stage_dir)
     bundle_logo(stage_dir)

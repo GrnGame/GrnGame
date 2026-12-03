@@ -349,8 +349,23 @@ void RegisterSaveModule(void)
 
 #else
 
+void save_system_istn_supported_on_web(WrenVM *vm)
+
+{
+    LOG_WARNING("Save system isnt supported on the web");
+}
+
 void RegisterSaveModule(void)
 {
+    RegisterMethod(module, cls, is_static, "create(_,_)", save_system_istn_supported_on_web);
+    RegisterMethod(module, cls, is_static, "open(_,_,_)", save_system_istn_supported_on_web);
+    RegisterMethod(module, cls, is_static, "contains(_)", save_system_istn_supported_on_web);
+    RegisterMethod(module, cls, is_static, "exist(_)", save_system_istn_supported_on_web);
+    RegisterMethod(module, cls, is_static, "get(_)", save_system_istn_supported_on_web);
+    RegisterMethod(module, cls, is_static, "set(_,_)", save_system_istn_supported_on_web);
+    RegisterMethod(module, cls, is_static, "save(_)", save_system_istn_supported_on_web);
+    RegisterMethod(module, cls, is_static, "close(_)", save_system_istn_supported_on_web);
+    RegisterMethod(module, cls, is_static, "delete(_)", save_system_istn_supported_on_web);
 }
 
 #endif // GRNGAME_WASM

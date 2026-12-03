@@ -3,12 +3,12 @@
 #include "grngame/dev/logging.h"
 #include <stdlib.h>
 
-bool PathInfo(const char *path, SDL_PathInfo *info)
+static bool PathInfo(const char *path, SDL_PathInfo *info)
 {
     return SDL_GetPathInfo(path, info);
 }
 
-bool PathRemove(const char *path)
+bool FileRemove(const char *path)
 {
     bool ok = SDL_RemovePath(path);
     if (!ok)
@@ -166,7 +166,7 @@ bool FileCopy(const char *src, const char *dst)
     free(data);
 
     if (!ok)
-        PathRemove(dst);
+        FileRemove(dst);
     return ok;
 }
 
@@ -176,7 +176,7 @@ bool FileMove(const char *src, const char *dst)
         return true;
 
     // rename can fail across volumes: fall back to copy + remove
-    return FileCopy(src, dst) && PathRemove(src);
+    return FileCopy(src, dst) && FileRemove(src);
 }
 
 bool CreateDirectory_(const char *path)

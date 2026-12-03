@@ -89,6 +89,9 @@ static SDL_IOStream *LoadControllerDatabase(void)
 
 void LoadControllerMappings(void)
 {
+#ifdef GRNGAME_WASM
+    return;
+#else
     SDL_IOStream *stream = LoadControllerDatabase();
     if (!stream)
     {
@@ -104,4 +107,5 @@ void LoadControllerMappings(void)
     }
 
     LOG_INFO("Loaded %d controller mappings", mapped);
+#endif
 }

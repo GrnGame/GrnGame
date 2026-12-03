@@ -95,23 +95,13 @@ static bool ReadConfigTextArray(const JsonDoc *json, const char *key, string_vec
     return true;
 }
 
-AppInfo *ParseConfig(const unsigned char *memory, uint32 size)
+static AppInfo *ParseConfig(JsonDoc json)
 {
     AppInfo *info = malloc(sizeof(AppInfo));
     CLEAR_PTR(info, 0);
 
     char *language = NULL;
     float64 num = 0.0;
-
-    JsonDoc json = memory == NULL ? JsonOpenFromDirectory(CONFIG_FILE) : JsonOpenFromMemory(CONFIG_FILE, memory, size);
-
-    if (UNLIKELY(json.doc == NULL))
-    {
-        LOG_ERROR("Failed to open or parse configuration file %s", CONFIG_FILE);
-        free(info);
-        return NULL;
-    }
-
     if (!ReadConfigNumber(&json, "fps", &num))
         goto invalid;
     info->fps = (uint16)num;
@@ -196,4 +186,28 @@ invalid:
     JsonClose(&json);
     free(info);
     return NULL;
+}
+
+AppInfo *GetJsonConfigFromMemory(const unsigned char *memory, uint32 size)
+{
+
+    JsonDoc json = JsonOpenFromMemory(CONFIG_FILE, memory, size);
+    if (UNLIKELY(json.doc == NULL))
+    {
+        LOG_ERROR("Failed to open or parse configuration file %s", CONFIG_FILE);
+        return NULL;
+    }
+    return ParseConfig(json);
+}
+
+AppInfo *GetJsonConfig()
+{
+
+    JsonDoc json = JsonOpen(CONFIG_FILE);
+    if (UNLIKELY(json.doc == NULL))
+    {
+        LOG_ERROR("Failed to open or parse configuration file %s", CONFIG_FILE);
+        return NULL;
+    }
+    return ParseConfig(json);
 }

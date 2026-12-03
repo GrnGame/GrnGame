@@ -70,11 +70,4 @@ bool DbStmtPrepare(sqlite3 *db, const char *sql, DbStmt *out);
 bool DbStmtRun(DbStmt *s, DbArg *args, int32 argc);
 void DbStmtFree(DbStmt *s);
 
-// read without open it
-bool ReadSqliteVersion(const char *path, int32 *out);
-
-bool ApplyDbVersion(sqlite3 *db, const char *version);
-
-bool ApplyDbPragmas(sqlite3 *db);
-
 END_DECLARATIONS

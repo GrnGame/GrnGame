@@ -248,7 +248,7 @@ bool PadHasSensor(int16 index, int32 sensor_type)
     return SDL_GamepadHasSensor(gp, (SDL_SensorType)sensor_type);
 }
 
-int32 PadFirstPressedIndexForButton(int32 button)
+int16 PadFirstPressedIndexForButton(int32 button)
 {
     if (UNLIKELY(button < 0 || button >= SDL_GAMEPAD_BUTTON_COUNT))
     {

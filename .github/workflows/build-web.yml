@@ -6,7 +6,15 @@ on:
 jobs:
   build-wasm:
     runs-on: ubuntu-latest
-    name: "wasm / release"
+    name: "wasm / release / ${{ matrix.variant }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: threads
+            threads: "ON"
+          - variant: nothreads
+            threads: "OFF"
 
     steps:
       - name: Checkout
@@ -27,16 +35,16 @@ jobs:
         env:
           CPM_SOURCE_CACHE: ${{ github.workspace }}/.cmake-cache/cpm
         run: >
-          emcmake cmake -S . -B build
+          emcmake cmake -S . -B build-${{ matrix.variant }}
           -DCMAKE_BUILD_TYPE=Release
           -DGRNGAME_EMBED_ASSETS=ON
-          -DGRNGAME_WASM_THREADS=ON
+          -DGRNGAME_WASM_THREADS=${{ matrix.threads }}
 
       - name: Build
-        run: cmake --build build --config Release --parallel
+        run: cmake --build build-${{ matrix.variant }} --config Release --parallel
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: "runtime-wasm"
+          name: "runtime-wasm-${{ matrix.variant }}"
           path: build/runtime/release/

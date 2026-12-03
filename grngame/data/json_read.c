@@ -87,7 +87,7 @@ JsonDoc JsonOpenFromMemory(const char *file, const unsigned char *text, uint32 s
     return json;
 }
 
-JsonDoc JsonOpen(const char *file)
+static JsonDoc JsonOpenIntern(const char *file)
 {
     JsonDoc json;
     CLEAR_PTR(&json, 0);
@@ -104,10 +104,10 @@ JsonDoc JsonOpen(const char *file)
     return json;
 }
 
-JsonDoc JsonOpenFromDirectory(const char *path)
+JsonDoc JsonOpen(const char *path)
 {
     char *full_path = PathFromExecutableDirectory(path);
-    JsonDoc json = JsonOpen(full_path);
+    JsonDoc json = JsonOpenIntern(full_path);
     free(full_path);
     return json;
 }

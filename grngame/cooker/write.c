@@ -51,7 +51,7 @@ bool WriteArchive(const char *destination, const ArchiveHeader *header, ArchiveN
 
     // remove it if archive writer fail
     if (!ok)
-        PathRemove(destination);
+        FileRemove(destination);
 
     return ok;
 }

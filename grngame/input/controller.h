@@ -34,7 +34,7 @@ bool PadPressed(int32 button, int16 index);
 bool PadJustPressed(int32 button, int16 index);
 bool PadJustReleased(int32 button, int16 index);
 
-int32 PadFirstPressedIndexForButton(int32 button);
+int16 PadFirstPressedIndexForButton(int32 button);
 
 SDL_Gamepad *GamepadOpen(SDL_JoystickID id);
 SDL_Gamepad *GamepadFromID(SDL_JoystickID id);

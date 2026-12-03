@@ -7,21 +7,16 @@
 
 BEGIN_DECLARATIONS
 
-bool PathInfo(const char *path, SDL_PathInfo *info);
-bool PathRemove(const char *path);
-
+bool FileRemove(const char *path);
 bool FileExists(const char *path);
-
 // need to free
 unsigned char *FileLoad(const char *path, uint32 *size_out);
-
 bool FileSave(const char *path, const void *data, uint32 size);
 bool FileAppend(const char *path, const void *data, uint32 size);
 bool FileCopy(const char *src, const char *dst);
 bool FileMove(const char *src, const char *dst);
 
 bool CreateDirectory_(const char *path);
-
 // make sure a directory is create very usefull for internal storage
 bool EnsureParentDirectory(const char *file_path);
 

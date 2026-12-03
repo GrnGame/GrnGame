@@ -46,19 +46,10 @@ typedef struct
     char *file;
 } JsonDoc;
 
-// read only json ,can be use on web ios and android (arrays need to be homogenous)
-JsonDoc JsonOpen(const char *file);
-JsonDoc JsonOpenFromDirectory(const char *path);
-
-// for config
+JsonDoc JsonOpen(const char *path);
 JsonDoc JsonOpenFromMemory(const char *file, const unsigned char *text, uint32 size);
-
 JsonValue JsonReadValue(const JsonDoc *json, const char *key);
 void JsonClose(JsonDoc *json);
-
 void JsonValueFree(JsonValue *v);
-
-// used in grngame
-AppInfo *ParseConfig(const unsigned char *memory, uint32 size);
 
 END_DECLARATIONS
