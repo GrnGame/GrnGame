@@ -18,7 +18,7 @@ void SetSlotVec2(WrenVM *vm, vec2s value)
     *out = value;
 }
 
-void Vec2_Allocate(WrenVM *vm)
+static void Vec2_Allocate(WrenVM *vm)
 {
     vec2s *v = (vec2s *)wrenSetSlotNewForeign(vm, 0, 0, sizeof(vec2s));
     int32 count = wrenGetSlotCount(vm);
@@ -36,26 +36,26 @@ void Vec2_Allocate(WrenVM *vm)
     }
 }
 
-void Vec2_GetX(WrenVM *vm)
+static void Vec2_GetX(WrenVM *vm)
 {
     vec2s *v = (vec2s *)wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, (float64)v->x);
 }
 
-void Vec2_GetY(WrenVM *vm)
+static void Vec2_GetY(WrenVM *vm)
 {
     vec2s *v = (vec2s *)wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, (float64)v->y);
 }
 
-void Vec2_SetX(WrenVM *vm)
+static void Vec2_SetX(WrenVM *vm)
 {
     vec2s *v = (vec2s *)wrenGetSlotForeign(vm, 0);
     v->x = (float32)wrenGetSlotDouble(vm, 1);
     wrenSetSlotDouble(vm, 0, (float64)v->x);
 }
 
-void Vec2_SetY(WrenVM *vm)
+static void Vec2_SetY(WrenVM *vm)
 {
     vec2s *v = (vec2s *)wrenGetSlotForeign(vm, 0);
     v->y = (float32)wrenGetSlotDouble(vm, 1);

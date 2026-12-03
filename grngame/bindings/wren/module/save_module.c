@@ -357,6 +357,11 @@ void save_system_istn_supported_on_web(WrenVM *vm)
 
 void RegisterSaveModule(void)
 {
+
+    const char *module = "std/wren/data/save";
+    const char *cls = "Save";
+    const bool is_static = true;
+
     RegisterMethod(module, cls, is_static, "create(_,_)", save_system_istn_supported_on_web);
     RegisterMethod(module, cls, is_static, "open(_,_,_)", save_system_istn_supported_on_web);
     RegisterMethod(module, cls, is_static, "contains(_)", save_system_istn_supported_on_web);
