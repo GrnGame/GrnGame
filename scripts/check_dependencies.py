@@ -25,13 +25,16 @@ ALLOWED_DEPENDENCIES = {
     # Linux ARM64
     "ld-linux-aarch64.so.1",
 
-    # macOS
+    # macOS - /usr/lib
     "/usr/lib/libz.1.dylib",
     "/usr/lib/libiconv.2.dylib",
     "/usr/lib/libSystem.B.dylib",
     "/usr/lib/libc++.1.dylib",
     "/usr/lib/libobjc.A.dylib",
+    "/usr/lib/libhvf.dylib",
 
+    # macOS - System Frameworks
+    "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
     "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
     "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
     "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
@@ -53,7 +56,6 @@ ALLOWED_DEPENDENCIES = {
     "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
     "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
     "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
-    "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
 }
 
 
