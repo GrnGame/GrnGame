@@ -9,4 +9,4 @@ import "std/wren/core/event" for Event
 import "std/wren/core/time" for Time
 import "std/wren/data/save" for Save
 import "std/wren/input/mouse/mouse" for Mouse
-import "std/wren/renderer/emitter" for emitter
+import "std/wren/renderer/emitter" for Emitter
