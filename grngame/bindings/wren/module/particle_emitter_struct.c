@@ -276,32 +276,19 @@ static void Emitter_SetSpawnRadius(WrenVM *vm)
     wrenSetSlotDouble(vm, 0, (float64)e->spawn_radius);
 }
 
-static void Emitter_GetSpawnRectW(WrenVM *vm)
+static void Emitter_GetSpawnRect(WrenVM *vm)
 {
     ParticleEmitter *e = wrenGetSlotParticleEmitter(vm, 0);
-    wrenSetSlotDouble(vm, 0, (float64)e->spawn_rect_w);
+    SetSlotVec2(vm, e->spawn_rect);
 }
 
-static void Emitter_SetSpawnRectW(WrenVM *vm)
+static void Emitter_SetSpawnRect(WrenVM *vm)
 {
     ParticleEmitter *e = wrenGetSlotParticleEmitter(vm, 0);
-    e->spawn_rect_w = (float32)wrenGetSlotDouble(vm, 1);
-    wrenSetSlotDouble(vm, 0, (float64)e->spawn_rect_w);
+    vec2s *v = wrenGetSlotVec2(vm, 1);
+    e->spawn_rect = *v;
+    SetSlotVec2(vm, e->spawn_rect);
 }
-
-static void Emitter_GetSpawnRectH(WrenVM *vm)
-{
-    ParticleEmitter *e = wrenGetSlotParticleEmitter(vm, 0);
-    wrenSetSlotDouble(vm, 0, (float64)e->spawn_rect_h);
-}
-
-static void Emitter_SetSpawnRectH(WrenVM *vm)
-{
-    ParticleEmitter *e = wrenGetSlotParticleEmitter(vm, 0);
-    e->spawn_rect_h = (float32)wrenGetSlotDouble(vm, 1);
-    wrenSetSlotDouble(vm, 0, (float64)e->spawn_rect_h);
-}
-
 static void Emitter_GetExplosiveness(WrenVM *vm)
 {
     ParticleEmitter *e = wrenGetSlotParticleEmitter(vm, 0);
@@ -452,10 +439,8 @@ void RegisterEmitterModule()
     RegisterMethod(mod, cls, false, "alpha_end=(_)", Emitter_SetAlphaEnd);
     RegisterMethod(mod, cls, false, "spawn_radius", Emitter_GetSpawnRadius);
     RegisterMethod(mod, cls, false, "spawn_radius=(_)", Emitter_SetSpawnRadius);
-    RegisterMethod(mod, cls, false, "spawn_rect_w", Emitter_GetSpawnRectW);
-    RegisterMethod(mod, cls, false, "spawn_rect_w=(_)", Emitter_SetSpawnRectW);
-    RegisterMethod(mod, cls, false, "spawn_rect_h", Emitter_GetSpawnRectH);
-    RegisterMethod(mod, cls, false, "spawn_rect_h=(_)", Emitter_SetSpawnRectH);
+    RegisterMethod(mod, cls, false, "spawn_rect", Emitter_GetSpawnRect);
+    RegisterMethod(mod, cls, false, "spawn_rect=(_)", Emitter_SetSpawnRect);
     RegisterMethod(mod, cls, false, "explosiveness", Emitter_GetExplosiveness);
     RegisterMethod(mod, cls, false, "explosiveness=(_)", Emitter_SetExplosiveness);
     RegisterMethod(mod, cls, false, "emit_cycle_time", Emitter_GetEmitCycleTime);

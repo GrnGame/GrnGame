@@ -74,10 +74,10 @@ static void SpawnParticle(ParticleEmitter *emit)
             off_x = cosf(theta) * r;
             off_y = sinf(theta) * r;
         }
-        else if (emit->spawn_rect_w > 0.0f || emit->spawn_rect_h > 0.0f)
+        else if (emit->spawn_rect.x > 0.0f || emit->spawn_rect.y > 0.0f)
         {
-            off_x = Random(-emit->spawn_rect_w * 0.5f, emit->spawn_rect_w * 0.5f);
-            off_y = Random(-emit->spawn_rect_h * 0.5f, emit->spawn_rect_h * 0.5f);
+            off_x = Random(-emit->spawn_rect.x * 0.5f, emit->spawn_rect.y * 0.5f);
+            off_y = Random(-emit->spawn_rect.x * 0.5f, emit->spawn_rect.y * 0.5f);
         }
 
         p->position.x = emit->position.x + off_x;

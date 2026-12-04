@@ -61,9 +61,7 @@ InitResult InitAll(void)
     if (result != INIT_OK)
         return result;
 
-#ifndef GRNGAME_EMBED_ASSETS
     InitializePalette();
-#endif
 
     result = InitializeSDL();
     if (result != INIT_OK)

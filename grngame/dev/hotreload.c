@@ -79,7 +79,7 @@ static void watch_callback(dmon_watch_id watch_id, dmon_action action, const cha
 
 void HotReloadInit(const char *folder)
 {
-    g_queue_mutex = SDL_CreateMutex();
+    g_queue_mutex = MutexCreate();
     HotReloadInitQueue();
     dmon_init();
     dmon_watch(folder, watch_callback, DMON_WATCHFLAGS_RECURSIVE, NULL);
@@ -97,7 +97,7 @@ void HotReloadDestroy(void)
     if (g_queue_mutex)
     {
         UNLOCK_MUTEX(g_queue_mutex);
-        SDL_DestroyMutex(g_queue_mutex);
+        MutexDestroy(g_queue_mutex);
         g_queue_mutex = NULL;
     }
 }

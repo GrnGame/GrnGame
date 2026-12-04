@@ -40,10 +40,8 @@ foreign class Emitter {
     foreign alpha_end=(value)
     foreign spawn_radius
     foreign spawn_radius=(value)
-    foreign spawn_rect_w
-    foreign spawn_rect_w=(value)
-    foreign spawn_rect_h
-    foreign spawn_rect_h=(value)
+    foreign spawn_rect
+    foreign spawn_rect=(value)
     foreign explosiveness
     foreign explosiveness=(value)
     foreign emit_cycle_time

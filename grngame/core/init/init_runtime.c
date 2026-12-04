@@ -25,15 +25,13 @@ static void HandleBindingsFailure(void)
     SetTaskBarIconErrorProgress(100.0f);
 }
 
-// Only used in dev mode
+
 void InitializePalette(void)
 {
-    if (g_app.info.enable_palette)
-    {
-        InitLinearLut();
-        g_app.palette_manager = PaletteManagerCreate();
-        PaletteParse(&g_app.palette_manager, &g_app.info.palette);
-    }
+    InitLinearLut();
+    g_app.palette_manager = PaletteManagerCreate();
+    PaletteParse(&g_app.palette_manager, &g_app.info.palette);
+
 }
 
 bool InitializeAssets(void)

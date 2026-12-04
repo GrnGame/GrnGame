@@ -49,8 +49,7 @@ typedef struct ParticleEmitter
     int32 alpha_end;
 
     float32 spawn_radius;
-    float32 spawn_rect_w;
-    float32 spawn_rect_h;
+    vec2s spawn_rect;
 
     float32 explosiveness;
     float32 emit_accumulator;
