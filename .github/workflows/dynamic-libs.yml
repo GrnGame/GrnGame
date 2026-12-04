@@ -35,6 +35,7 @@ jobs:
             ! -name '*.js' \
             ! -name '*.exp' \
             ! -name '*.so' \
+            ! -name '*.tar.gz' \
             ! -name '*.html'); do
             "$HOME/.cargo/bin/dyneeded" "$binary" -f json >> dependencies.json
             python scripts/check_dependencies.py dependencies.json

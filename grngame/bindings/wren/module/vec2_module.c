@@ -23,7 +23,7 @@ static void Vec2_Allocate(WrenVM *vm)
     vec2s *v = (vec2s *)wrenSetSlotNewForeign(vm, 0, 0, sizeof(vec2s));
     int32 count = wrenGetSlotCount(vm);
 
-    if (count >= 3)
+    if (count == 3)
     {
         v->x = (float32)wrenGetSlotDouble(vm, 1);
         v->y = (float32)wrenGetSlotDouble(vm, 2);
