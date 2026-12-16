@@ -14,7 +14,6 @@ file(GLOB_RECURSE COOKER_SOURCES CONFIGURE_DEPENDS
 list(REMOVE_ITEM COOKER_SOURCES "${CMAKE_SOURCE_DIR}/cooker/main.c")
 
 add_library(grngame STATIC ${GRNGAME_SOURCES} ${COOKER_SOURCES})
-set_target_properties(grngame PROPERTIES ARCHIVE_OUTPUT_DIRECTORY "${GRNGAME_OUTPUT_DIR}")
 target_include_directories(grngame PUBLIC "${CMAKE_SOURCE_DIR}")
 
 target_link_libraries(grngame PUBLIC

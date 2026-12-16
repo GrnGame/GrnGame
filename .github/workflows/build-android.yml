@@ -21,7 +21,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cmake-cache/cpm
-          key: cmake-cpm-android-${{ matrix.abi }}-${{ hashFiles('CMakeLists.txt', 'cmake/*.cmake') }}
+          key: cmake-cpm-${{ matrix.platform }}-${{ hashFiles('**/CMakeLists.txt', 'grngame/dependencies.cmake', 'cmake/*.cmake') }}
 
       #ndk is already installed use version 33
       - name: Configure

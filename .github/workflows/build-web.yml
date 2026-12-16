@@ -29,7 +29,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cmake-cache/cpm
-          key: cmake-cpm-wasm-${{ hashFiles('CMakeLists.txt', 'cmake/*.cmake') }}
+          key: cmake-cpm-${{ matrix.platform }}-${{ hashFiles('**/CMakeLists.txt', 'grngame/dependencies.cmake', 'cmake/*.cmake') }}
 
       - name: Configure
         env:

@@ -103,6 +103,16 @@ if (IS_DEV AND NOT CMAKE_CROSSCOMPILING)
     add_subdirectory(cooker)
 endif ()
 
+# cooked mode: Cooker comes from a second build with the option forced to OFF
+if (IS_DESKTOP AND GRNGAME_COOKED_ASSETS)
+    set(HOST_DIR "${CMAKE_BINARY_DIR}/host_cooker")
+    add_custom_target(host_cooker
+            COMMAND ${CMAKE_COMMAND} -S "${CMAKE_SOURCE_DIR}" -B "${HOST_DIR}" -G "${CMAKE_GENERATOR}"
+            -DCMAKE_BUILD_TYPE=$<CONFIG> -DGRNGAME_COOKED_ASSETS=OFF
+            COMMAND ${CMAKE_COMMAND} --build "${HOST_DIR}" --config $<CONFIG> --target Cooker
+            USES_TERMINAL VERBATIM)
+endif ()
+
 # runtime
 if (ANDROID)
     add_library(Runtime SHARED runtime/main.c)

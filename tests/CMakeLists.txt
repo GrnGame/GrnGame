@@ -25,7 +25,9 @@ function(add_game_test)
             WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
             VERBATIM)
     add_dependencies(${target} ${target}_prepare)
-
+    if (TARGET host_cooker)
+        add_dependencies(${target}_prepare host_cooker)
+    endif ()
     add_test(NAME ${target} COMMAND ${target} WORKING_DIRECTORY "${test_dir}")
 endfunction()
 
