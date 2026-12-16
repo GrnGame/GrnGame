@@ -2,10 +2,9 @@
 #include "SDL3_image/SDL_image.h"
 #include "grngame/assets/load.h"
 #include "cooker_manager.h"
-#include "grngame/cooker/read.h"
+#include "cooker/read.h"
 #include "../core/app/app.h"
 #include "grngame/dev/logging.h"
-#include "grngame/dev/tracy.h"
 #include "grngame/platform/directories.h"
 #include "grngame/platform/paths.h"
 #include "grngame/utils/attributes.h"
@@ -54,7 +53,7 @@ COLD AssetManager AssetManagerCreate(void)
     kv_init(manager.sound_list);
     return manager;
 }
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
 static void CollectSoundCallback(const char *path, void *userdata)
 {
     (void)userdata;
@@ -74,7 +73,7 @@ static void LoadTextureCallback(const char *path, void *userdata)
 
 bool AssetManagerLoadFolder(const char *folder)
 {
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
     // need it for palette on assets
     InitLinearLut();
 
@@ -104,7 +103,7 @@ bool AssetManagerLoadFolder(const char *folder)
 #endif
 }
 
-#ifdef GRNGAME_EMBED_ASSETS
+#ifdef GRNGAME_COOKED_ASSETS
 
 // can be long maybe need to profile it
 static bool LoadEmbeddedAtlas(void)
@@ -180,7 +179,7 @@ bool AssetManagerLoadFolderFromMemory(const char *folder)
 {
 
     (void)folder;
-#ifdef GRNGAME_EMBED_ASSETS
+#ifdef GRNGAME_COOKED_ASSETS
     // first add sounds to an array and load it parrallel
     khash_t(CookerFileHash) *files = g_app.cooker_file_manager.hash;
     for (khiter_t k = kh_begin(files); k != kh_end(files); ++k)
@@ -246,7 +245,7 @@ MIX_Audio *FindAudio(const char *name)
     return it == kh_end(map) ? NULL : kh_value(map, it);
 }
 
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
 Texture FindImage(const char *name, bool *found)
 {
     khash_t(TextureMap) *map = g_app.asset_manager.texture_map;

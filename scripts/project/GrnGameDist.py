@@ -40,7 +40,7 @@ RUNTIME_BINARIES = {
     "runtime-ios-arm64": IOS_PLATFORM,
 }
 
-EMBEDDED_PATTERN = "Embedded-*"
+COOKER_PATTERN = "Cooker-*"
 ASSETS_PAK = "Assets.pak"
 PAK_CONTENT = ["assets", "scripts", "std", "data", "config"]
 
@@ -48,7 +48,7 @@ PAK_CONTENT = ["assets", "scripts", "std", "data", "config"]
 def require_assets_bundle(path: Path) -> None:
     if not path.is_file():
         raise FileNotFoundError(
-            f"Required file not found:{path},execute Embedded command to create {path}"
+            f"Required file not found:{path},execute Cooker command to create {path}"
         )
 
 
@@ -128,21 +128,21 @@ def bundle_runtime(runtime_dir: Path, project_dir: Path) -> None:
     bundle_ios_script(runtime_dir, dist_dir)
 
 
-def find_embedded(project_dir: Path) -> Path:
-    for file in project_dir.glob(EMBEDDED_PATTERN):
+def find_cooker(project_dir: Path) -> Path:
+    for file in project_dir.glob(COOKER_PATTERN):
         if is_executable_file(file):
             return file
 
     raise FileNotFoundError(
-        f"Error: Embedded executable not found in:\n  {project_dir} try to redownload the release"
+        f"Error: Cooker executable not found in:\n  {project_dir} try to redownload the release"
     )
 
 
 def bundle_assets(project_dir: Path) -> None:
-    embedded_bin = find_embedded(project_dir)
+    cooker_bin = find_cooker(project_dir)
 
     subprocess.run(
-        [str(embedded_bin), ASSETS_PAK, *PAK_CONTENT],
+        [str(cooker_bin), ASSETS_PAK, *PAK_CONTENT],
         check=True,
     )
 

@@ -55,8 +55,9 @@ def populate(test_src: Path, root: Path, build_dir: Path, put) -> list[Path]:
     return created
 
 
-def find_embedded(embedded_dir: Path) -> Path:
-    for path in embedded_dir.glob("Embedded-*"):
+# TODO : remove the duplicate function
+def find_cooker(cooker_dir: Path) -> Path:
+    for path in cooker_dir.glob("Cooker-*"):
         if path.is_file() and path.suffix not in IGNORED_SUFFIXES:
             return path
-    raise FileNotFoundError("Compile engine with embed_assets=OFF first to have Embedded executable.")
+    raise FileNotFoundError("Compile engine with embed_assets=OFF first to have Cooker executable.")

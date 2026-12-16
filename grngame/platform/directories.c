@@ -2,7 +2,7 @@
 #include "SDL3/SDL_filesystem.h"
 #include "grngame/platform/paths.h"
 
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
 
 #include <tinydir.h>
 

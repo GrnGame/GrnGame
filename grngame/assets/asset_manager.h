@@ -31,7 +31,7 @@ typedef struct
 
 KHASH_MAP_INIT_STR(SoundMap, MIX_Audio *);
 
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
 KHASH_MAP_INIT_STR(TextureMap, Texture);
 #else
 KHASH_MAP_INIT_STR(TextureMap, TextureMemory);
@@ -55,7 +55,7 @@ COLD void AssetManagerDestroy(AssetManager *manager);
 bool AssetManagerLoadFolder(const char *folder);
 bool AssetManagerLoadFolderFromMemory(const char *folder);
 
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
 Texture FindImage(const char *name, bool *found);
 #else
 TextureMemory FindImage(const char *name, bool *found);

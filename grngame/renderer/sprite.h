@@ -10,7 +10,7 @@ typedef struct
 {
     uint16 w;
     uint16 h;
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
     Texture tex; // for optimisation
 #else
     TextureMemory tex;

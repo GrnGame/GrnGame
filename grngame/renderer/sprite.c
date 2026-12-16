@@ -25,7 +25,7 @@ bool SpriteDraw(Sprite s, uint16 frame, float32 x, float32 y, uint8 c, int16 r, 
     float32 base_x = 0.0f;
     float32 base_y = 0.0f;
 
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
     sdl_tex = s.tex.texture;
     tex_w = (int16)s.tex.w;
     tex_h = (int16)s.tex.h;

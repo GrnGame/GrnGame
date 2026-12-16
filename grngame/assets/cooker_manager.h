@@ -1,6 +1,6 @@
 #pragma once
 
-#include "grngame/cooker/parser.h"
+#include "cooker/parser.h"
 #include "grngame/math/types.h"
 #include "khash.h"
 #include <stdbool.h>

@@ -71,7 +71,7 @@ InitResult InitializeWindow(void)
 
 static SDL_IOStream *LoadControllerDatabase(void)
 {
-#ifdef GRNGAME_EMBED_ASSETS
+#ifdef GRNGAME_COOKED_ASSETS
     const CookerFile *asset = CookerFileGet(DATA_GAME_DB);
     if (!asset)
     {

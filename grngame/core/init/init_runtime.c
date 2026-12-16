@@ -25,19 +25,17 @@ static void HandleBindingsFailure(void)
     SetTaskBarIconErrorProgress(100.0f);
 }
 
-
 void InitializePalette(void)
 {
     InitLinearLut();
     g_app.palette_manager = PaletteManagerCreate();
     PaletteParse(&g_app.palette_manager, &g_app.info.palette);
-
 }
 
 bool InitializeAssets(void)
 {
     char *asset_path = PathFromExecutableDirectory(ASSET_FOLDER);
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
     bool ok = AssetManagerLoadFolder(asset_path);
 #else
     bool ok = AssetManagerLoadFolderFromMemory(asset_path);
@@ -50,9 +48,6 @@ const char *GetMainFile(void)
 {
     switch (g_app.info.scripting_langage)
     {
-    case DAS_SCRIPT:
-        return MAIN_FILE_DAS;
-
     case PY_SCRIPT:
         return MAIN_FILE_PY;
 
@@ -69,7 +64,7 @@ void InitializeScripts(void)
 {
     const char *main_file = GetMainFile();
 
-#ifdef GRNGAME_EMBED_ASSETS
+#ifdef GRNGAME_COOKED_ASSETS
     bool success = ScriptRunFromMemory(main_file);
 #else
     bool success = ScriptRun(main_file);

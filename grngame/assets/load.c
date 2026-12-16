@@ -17,11 +17,11 @@
 
 static bool LoadSoundStream(const char *file, MIX_Audio **stream)
 {
-#ifdef GRNGAME_EMBED_ASSETS
+#ifdef GRNGAME_COOKED_ASSETS
     const CookerFile *asset = CookerFileGet(file);
     if (UNLIKELY(!asset))
     {
-        LOG_WARNING("Embedded sound file '%s' was not found", file);
+        LOG_WARNING("Cooked sound file '%s' was not found", file);
         return false;
     }
 
@@ -167,7 +167,7 @@ bool UnloadAllSoundFiles(void)
     return true;
 }
 
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
 #define LUT565_SIZE (32 * 64 * 32)
 
 static int32 lut_table[LUT565_SIZE]; // 0 = not computed, otherwise best_idx + 2

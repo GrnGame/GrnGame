@@ -29,14 +29,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      #dascript require clang >= 15
-      - name: Use clang (linux-arm64)
-        if: matrix.platform == 'linux-arm64'
-        run: |
-          sudo apt-get install -y --no-install-recommends clang-15
-          echo "CC=clang-15" >> "$GITHUB_ENV"
-          echo "CXX=clang++-15" >> "$GITHUB_ENV"          
-
       #sdl dependencies using SDL_X11_XCURSOR OFF going to remove somes fonctionalities
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
@@ -89,7 +81,7 @@ jobs:
         run: >
           cmake -S . -B build
           -DCMAKE_BUILD_TYPE=${{ matrix.buildtype }}
-          -DGRNGAME_EMBED_ASSETS=${{ matrix.kind == 'runtime' }}
+          -DGRNGAME_COOKED_ASSETS=${{ matrix.kind == 'runtime' }}
 
       - name: Build
         run: cmake --build build --config ${{ matrix.buildtype }} --parallel 2
@@ -99,7 +91,7 @@ jobs:
         with:
           name: "${{ matrix.kind }}-${{ matrix.platform }}"
           path: |
-            build/embedded/release/
+            build/cooker/release/
             build/runtime/release/
 
       # uploads artefacts for tests on linux in desktop

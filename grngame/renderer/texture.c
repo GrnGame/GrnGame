@@ -18,7 +18,7 @@ bool TextureDraw(const char *name, float32 x, float32 y, uint8 c, int16 r, uint8
     float32 w = 0.0f;
     float32 h = 0.0f;
 
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
     Texture tex = FindImage(name, &find);
     if (!find)
     {
@@ -70,7 +70,7 @@ bool TextureDraw(const char *name, float32 x, float32 y, uint8 c, int16 r, uint8
 HOT ivec2s TextureGetSize(const char *name)
 {
     bool find = false;
-#ifndef GRNGAME_EMBED_ASSETS
+#ifndef GRNGAME_COOKED_ASSETS
     Texture tex = FindImage(name, &find);
     if (!find)
     {

@@ -7,7 +7,6 @@
 #include "grngame/data/sqlite.h"
 #include "grngame/dev/hotreload.h"
 #include "grngame/dev/logging.h"
-#include "grngame/dev/tracy.h"
 #include "grngame/input/input_manager.h"
 #include "grngame/renderer/palette.h"
 #include "grngame/utils/attributes.h"
@@ -92,7 +91,7 @@ COLD void CleanupAppResources(void)
 #ifndef GRNGAME_WASM
     SaveManagerDestroy(g_app.save_manager);
 #endif
-#ifdef GRNGAME_EMBED_ASSETS
+#ifdef GRNGAME_COOKED_ASSETS
     CookerFileManagerDestroy(&g_app.cooker_file_manager);
 #endif
     SoundManagerDestroy(&g_app.sound_manager);

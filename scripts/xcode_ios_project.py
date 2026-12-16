@@ -101,8 +101,8 @@ def check_dist(v: str) -> Path:
     if not (d / "Assets.pak").is_file():
         raise Fail(f"Assets.pak not found in {d}")
 
-    if not any(p.is_file() for p in d.glob("Runtime*")):
-        raise Fail(f"no Runtime* file found in {d}")
+    if not any(p.is_file() for p in d.glob("runtime*")):
+        raise Fail(f"no runtime* file found in {d}")
 
     return d
 
@@ -219,9 +219,9 @@ def write_project(args, safe_name: str, work: Path, has_privacy: bool) -> None:
                     "basedOnDependencyAnalysis": False,
                     "script": (
                         'set -e\n'
-                        'cp "${SRCROOT}/Runtime.bin" '
+                        'cp "${SRCROOT}/runtime.bin" '
                         '"${TARGET_BUILD_DIR}/${EXECUTABLE_PATH}"\n'
-                        'chmod ${CHMOD} "${TARGET_BUILD_DIR}/${EXECUTABLE_PATH}"\n'
+                        'chmod 755 "${TARGET_BUILD_DIR}/${EXECUTABLE_PATH}"\n'
                     ),
                 }],
             }
@@ -282,7 +282,7 @@ def main() -> None:
     )
 
     runtime = sorted(
-        p for p in dist.glob("Runtime*") if p.is_file()
+        p for p in dist.glob("runtime*") if p.is_file()
     )[0]
 
     work = Path.cwd() / f"{safe_name}_Xcode"

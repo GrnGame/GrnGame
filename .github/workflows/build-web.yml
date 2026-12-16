@@ -37,7 +37,7 @@ jobs:
         run: >
           emcmake cmake -S . -B build-${{ matrix.variant }}
           -DCMAKE_BUILD_TYPE=Release
-          -DGRNGAME_EMBED_ASSETS=ON
+          -DGRNGAME_COOKED_ASSETS=ON
           -DGRNGAME_WASM_THREADS=${{ matrix.threads }}
 
       - name: Build

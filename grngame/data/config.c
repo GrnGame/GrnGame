@@ -151,11 +151,6 @@ static AppInfo *ParseConfig(JsonDoc json)
 
     if (!ReadConfigText(&json, "language", &language))
         goto invalid;
-
-    if (strcmp("dascript", language) == 0)
-    {
-        info->scripting_langage = DAS_SCRIPT;
-    }
     else if (strcmp("python", language) == 0)
     {
         info->scripting_langage = PY_SCRIPT;

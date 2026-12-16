@@ -42,7 +42,7 @@ static InitResult LoadAppConfigEmbedded(void)
 
 InitResult InitAppConfig(void)
 {
-#ifdef GRNGAME_EMBED_ASSETS
+#ifdef GRNGAME_COOKED_ASSETS
     return LoadAppConfigEmbedded();
 #else
     return LoadAppConfig();

@@ -1,8 +1,8 @@
 #include "cooker_manager.h"
 
-#include "grngame/cooker/parser.h"
-#include "grngame/cooker/read.h"
-#include "grngame/cooker/write.h"
+#include "cooker/parser.h"
+#include "cooker/read.h"
+#include "cooker/write.h"
 #include "../core/app/app.h"
 #include "grngame/dev/logging.h"
 #include "grngame/utils/clear.h"

@@ -49,7 +49,7 @@ InitResult InitAll(void)
     g_app.save_manager = SaveManagerCreate();
 #endif
 
-#ifdef GRNGAME_EMBED_ASSETS
+#ifdef GRNGAME_COOKED_ASSETS
     g_app.cooker_file_manager = CookerFileManagerCreate();
     if (!CookerFileManagerLoadAssetsPak())
     {

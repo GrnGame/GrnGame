@@ -33,7 +33,7 @@ jobs:
           -DANDROID_ABI=${{ matrix.abi }}
           -DANDROID_PLATFORM=android-33
           -DCMAKE_BUILD_TYPE=Release
-          -DGRNGAME_EMBED_ASSETS=ON
+          -DGRNGAME_COOKED_ASSETS=ON
 
       - name: Build
         run: cmake --build build --config Release --target Runtime --parallel

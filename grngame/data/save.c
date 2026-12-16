@@ -14,7 +14,7 @@
 
 static char *ResolveSavePath(const char *name)
 {
-#ifdef GRNGAME_EMBED_ASSETS
+#ifdef GRNGAME_COOKED_ASSETS
     return PathFromStorage(name);
 #else
     return PathFromExecutableDirectory(name);

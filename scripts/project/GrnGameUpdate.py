@@ -9,7 +9,7 @@ DATA_DIR = Path("data")
 STD_DIR = Path("std")
 GAME_CONTROLLER_DB = DATA_DIR / "gamecontrollerdb.txt"
 
-EMBEDDED_PATTERN = "Embedded-*"
+COOKER_PATTERN = "Cooker-*"
 DESKTOP_PATTERN = "desktop-*"
 
 
@@ -40,8 +40,9 @@ def find_executable(directory: Path, pattern: str, label: str) -> Path:
     )
 
 
-def find_embedded(project_model: Path) -> Path:
-    return find_executable(project_model, EMBEDDED_PATTERN, "Embedded")
+# TODO : remove the duplicate function
+def find_cooker(project_model: Path) -> Path:
+    return find_executable(project_model, COOKER_PATTERN, "Cooker")
 
 
 def find_runtime(project_model: Path) -> Path:
@@ -55,8 +56,8 @@ def replace_binary(binary: Path, dir_to: Path, pattern: str) -> None:
     shutil.copy2(binary, dir_to / binary.name)
 
 
-def update_embedded(dir_from: Path, dir_to: Path) -> None:
-    replace_binary(find_embedded(dir_from), dir_to, EMBEDDED_PATTERN)
+def update_cooker(dir_from: Path, dir_to: Path) -> None:
+    replace_binary(find_cooker(dir_from), dir_to, COOKER_PATTERN)
 
 
 def update_runtime(dir_from: Path, dir_to: Path) -> None:
@@ -84,7 +85,7 @@ def update_std(dir_from: Path, dir_to: Path) -> None:
 
 def validate_project_model(project_model: Path) -> None:
     require_folder(project_model)
-    find_embedded(project_model)
+    find_cooker(project_model)
     find_runtime(project_model)
     require_file(project_model / GAME_CONTROLLER_DB)
     require_folder(project_model / STD_DIR)
@@ -95,7 +96,7 @@ if __name__ == "__main__":
 
     validate_project_model(PROJECT_MODEL_DIR)
 
-    update_embedded(PROJECT_MODEL_DIR, project_dir)
+    update_cooker(PROJECT_MODEL_DIR, project_dir)
     update_runtime(PROJECT_MODEL_DIR, project_dir)
     update_game_data(PROJECT_MODEL_DIR, project_dir)
     update_std(PROJECT_MODEL_DIR, project_dir)
