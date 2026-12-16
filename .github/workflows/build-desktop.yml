@@ -75,36 +75,36 @@ jobs:
           #this is the future if a cmake file change cache is delete
           key: cmake-cpm-${{ matrix.platform }}-${{ hashFiles('**/CMakeLists.txt', 'grngame/dependencies.cmake', 'cmake/*.cmake') }}
 
-    - name: Configure
-      env:
-        CPM_SOURCE_CACHE: ${{ github.workspace }}/.cmake-cache/cpm
-      run: >
-        cmake -S . -B build
-        -DCMAKE_BUILD_TYPE=${{ matrix.buildtype }}
-        -DGRNGAME_COOKED_ASSETS=${{ matrix.kind == 'runtime' }}
+      - name: Configure
+        env:
+          CPM_SOURCE_CACHE: ${{ github.workspace }}/.cmake-cache/cpm
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=${{ matrix.buildtype }}
+          -DGRNGAME_COOKED_ASSETS=${{ matrix.kind == 'runtime' }}
 
-    - name: Build
-      run: cmake --build build --config ${{ matrix.buildtype }} --parallel 2
+      - name: Build
+        run: cmake --build build --config ${{ matrix.buildtype }} --parallel 2
 
-    - name: Upload artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: "${{ matrix.kind }}-${{ matrix.platform }}"
-        path: |
-          build/cooker/release/
-          build/runtime/release/
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: "${{ matrix.kind }}-${{ matrix.platform }}"
+          path: |
+            build/cooker/release/
+            build/runtime/release/
 
-    # uploads artefacts for tests on linux in desktop
-    - name: Pack workspace for tests
-      if: matrix.platform == 'linux-x64' && matrix.kind == 'desktop'
-      run: >
-        tar -czf "$RUNNER_TEMP/tests-build-linux-x64.tar.gz"
-        --exclude=.git -C "$GITHUB_WORKSPACE" .
+      # uploads artefacts for tests on linux in desktop
+      - name: Pack workspace for tests
+        if: matrix.platform == 'linux-x64' && matrix.kind == 'desktop'
+        run: >
+          tar -czf "$RUNNER_TEMP/tests-build-linux-x64.tar.gz"
+          --exclude=.git -C "$GITHUB_WORKSPACE" .
 
-    - name: Upload workspace for tests
-      if: matrix.platform == 'linux-x64' && matrix.kind == 'desktop'
-      uses: actions/upload-artifact@v4
-      with:
-        name: tests-build-linux-x64
-        path: ${{ runner.temp }}/tests-build-linux-x64.tar.gz
-        retention-days: 1
+      - name: Upload workspace for tests
+        if: matrix.platform == 'linux-x64' && matrix.kind == 'desktop'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-build-linux-x64
+          path: ${{ runner.temp }}/tests-build-linux-x64.tar.gz
+          retention-days: 1
